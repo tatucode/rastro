@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cole uma mensagem ou um link suspeito e veja os sinais de golpe que o Rastro encontra, com explicação de cada um.">
+    <title>Analisar | Rastro</title>
+    <script src="js/tema.js"></script>
+    <link rel="icon" type="image/svg+xml" href="img/logo-dark.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="topo">
+        <a class="logo" href="index.html" aria-label="Rastro, página inicial">
+            <img class="logo-escuro" src="img/logo-dark.svg" alt="" height="80">
+            <img class="logo-claro" src="img/logo-light.svg" alt="" height="80">
+        </a>
+
+        <nav aria-label="Navegação principal">
+            <ul>
+                <li><a href="analisador.html" aria-current="page">Analisar</a></li>
+                <li><a href="denuncia.html">Caí no golpe</a></li>
+                <li><a href="golpes.html">Golpes</a></li>
+                <li><a href="index.html#sobre">Sobre</a></li>
+            </ul>
+        </nav>
+
+        <button id="botao-tema" class="botao-tema" type="button" aria-label="Mudar para o tema claro">
+            <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <span id="texto-tema">Escuro</span>
+        </button>
+    </header>
+
+    <main>
+        <h1>Analisar mensagem ou link</h1>
+        <p class="intro">Cole o que você recebeu e veja quais sinais de golpe o Rastro encontra, com a explicação de cada um.</p>
+
+        <div class="aviso" role="note">
+            <p><span class="aviso-titulo">Aviso:</span> O que você cola aqui fica só no seu navegador, não vai pra servidor nenhum. Mesmo assim, evite colar senha, código de SMS ou número de cartão. O Rastro procura sinais conhecidos de golpe e não tem como garantir que uma mensagem é segura. Se ficou na dúvida, ligue pro banco ou pra empresa pelo número oficial.</p>
+        </div>
+
+        <div class="abas" role="tablist" aria-label="Tipo de análise">
+            <button id="aba-mensagem" class="aba" role="tab" type="button" aria-selected="true" aria-controls="mensagem">Mensagem</button>
+            <button id="aba-link" class="aba" role="tab" type="button" aria-selected="false" aria-controls="link" tabindex="-1">Link</button>
+        </div>
+
+        <div id="mensagem" class="painel" role="tabpanel" aria-labelledby="aba-mensagem">
+            <h2>Analisar mensagem</h2>
+            <label for="entrada-mensagem">Cole aqui o texto da mensagem, e-mail ou transcrição de uma ligação</label>
+            <textarea id="entrada-mensagem" rows="8" maxlength="5000" placeholder="Cole o texto aqui"></textarea>
+            <div class="acoes-form">
+                <button id="analisar-mensagem" class="botao" type="button">Analisar</button>
+                <button id="exemplo-mensagem" class="botao botao-secundario" type="button">Usar exemplo fictício</button>
+                <button id="limpar-mensagem" class="botao botao-secundario" type="button">Limpar</button>
+            </div>
+            <div id="resultado-mensagem" class="area-resultado" aria-live="polite"></div>
+        </div>
+
+        <div id="link" class="painel" role="tabpanel" aria-labelledby="aba-link" hidden>
+            <h2>Analisar link</h2>
+            <label for="entrada-link">Cole aqui o endereço suspeito</label>
+            <input id="entrada-link" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://...">
+            <p class="dica">O Rastro só lê o texto do endereço. Ele não abre nem visita o link.</p>
+            <div class="acoes-form">
+                <button id="analisar-link" class="botao" type="button">Analisar</button>
+                <button id="exemplo-link" class="botao botao-secundario" type="button">Usar exemplo fictício</button>
+                <button id="limpar-link" class="botao botao-secundario" type="button">Limpar</button>
+            </div>
+            <div id="resultado-link" class="area-resultado" aria-live="polite"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Rastro. Projeto do Hackathon de Natal Papo de Dev RJ 2026. Exemplos fictícios. Não substitui orientação profissional.</p>
+    </footer>
+
+    <script src="js/analisador-mensagem.js"></script>
+    <script src="js/analisador-link.js"></script>
+    <script src="js/analisador-ui.js"></script>
+</body>
+</html>
