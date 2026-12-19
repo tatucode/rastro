@@ -147,7 +147,6 @@ baixo:
     "Nenhum sinal forte foi encontrado, mas isso não garante que a mensagem seja segura. Em caso de dúvida, confirme por um canal oficial.",
 };
 
-// Deixa o texto em minusculo, sem acentos e com espacos simples.
 function normalizarTexto(texto) {
     return String(texto || "")
     .toLowerCase()
@@ -194,7 +193,6 @@ else if (pontos >= LIMITE_MEDIO) nivel = "medio";
 return { nivel, pontos, sinais, resumo: RESUMOS_MENSAGEM[nivel], vazio: false };
 }
 
-// Permite testar no Node sem atrapalhar o uso no navegador.
 if (typeof module !== "undefined" && module.exports) {
     module.exports = { analisarMensagem, normalizarTexto };
 }
