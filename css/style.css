@@ -1,0 +1,195 @@
+:root {
+    color-scheme: dark;
+    --bg: #000000;
+    --text: #e6edf3;
+    --muted: #b7c0c9;
+    --accent: #9fef00;
+    --on-accent: #000000;
+    --borda: #1c2a1c;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --text: #1a1f24;
+    --muted: #4a5560;
+    --accent: #3d7a00;
+    --on-accent: #ffffff;
+    --borda: #d5dccf;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Cabeçalho: logo à esquerda, menu no centro, botão de tema à direita */
+header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.logo {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img { height: 80px; width: auto; }
+
+/* Mostra só a logo do tema ativo */
+.logo .logo-claro { display: none; }
+:root[data-theme="light"] .logo .logo-claro { display: block; }
+:root[data-theme="light"] .logo .logo-escuro { display: none; }
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+}
+
+nav a {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    color: var(--accent);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.botao-tema {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.botao-tema:hover { box-shadow: 0 0 10px var(--accent); }
+
+.botao-tema svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Mostra só o ícone do tema ativo */
+.botao-tema .icone-sol { display: none; }
+:root[data-theme="light"] .botao-tema .icone-sol { display: block; }
+:root[data-theme="light"] .botao-tema .icone-lua { display: none; }
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+section + section { margin-top: 64px; }
+
+#inicio { text-align: center; padding: 32px 0; }
+
+#inicio h1 {
+    color: var(--accent);
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 16px;
+}
+
+#inicio p {
+    max-width: 60ch;
+    margin: 0 auto;
+    font-size: 1.25rem;
+    line-height: 1.6;
+}
+
+html { scroll-behavior: smooth; }
+
+section { scroll-margin-top: 24px; }
+
+/* Respeita quem desativou animações no sistema */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.botao {
+    display: inline-block;
+    padding: 14px 24px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.botao:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 12px var(--accent);
+}
+
+.botao-secundario {
+    background-color: transparent;
+    color: var(--accent);
+}
+
+#sobre {
+    border-left: 3px solid var(--accent);
+    padding-left: 24px;
+}
+
+#sobre h2 { color: var(--accent); margin-bottom: 16px; }
+
+#sobre p {
+    max-width: 70ch;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--borda);
+}
+
+@media (max-width: 700px) {
+    header { grid-template-columns: 1fr; justify-items: center; gap: 10px; }
+    .logo, .botao-tema { justify-self: center; }
+    nav ul { flex-wrap: wrap; justify-content: center; }
+}
