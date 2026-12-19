@@ -382,5 +382,133 @@ button.botao { font-family: inherit; font-size: 1rem; cursor: pointer; }
 
 .sinal-titulo { color: var(--text); }
 
-
 .resultado-vazio { color: var(--muted); }
+
+.situacoes {
+    border: none;
+    margin: 28px 0 8px;
+}
+
+.situacoes legend {
+    color: var(--accent);
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.situacoes label {
+    display: block;
+    padding: 6px 0;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.progresso {
+    margin: 24px 0 8px;
+    font-family: "Courier New", monospace;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.dica {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    max-width: 70ch;
+}
+
+.bloco-passos { margin-top: 32px; }
+
+.bloco-titulo {
+    color: var(--accent);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.lista-passos { list-style: none; }
+
+.passo {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 10px 0 14px;
+}
+
+.passo input[type="checkbox"] {
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.passo label {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.passo-titulo {
+    display: block;
+    font-weight: bold;
+}
+
+.passo-texto {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 70ch;
+}
+
+.passo-feito .passo-titulo {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.passo-links {
+    flex-basis: 100%;
+    margin: 6px 0 0 28px;
+}
+
+.passo-links a,
+.lista-simples a {
+    color: var(--accent);
+}
+
+#onde-procurar,
+#em-breve { margin-top: 48px; }
+
+#onde-procurar h2,
+#em-breve h2 {
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.lista-simples { list-style: none; }
+
+.lista-simples li {
+    line-height: 1.6;
+    padding: 4px 0;
+    max-width: 70ch;
+}
+
+#em-breve p {
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 70ch;
+}
+
+.fonte {
+    margin-top: 48px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 70ch;
+}
