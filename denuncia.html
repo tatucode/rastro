@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Caiu em um golpe? Marque o que aconteceu e veja os passos para o seu caso: banco, MED do Pix, boletim de ocorrência e senhas.">
+    <title>Caí no golpe | Rastro</title>
+    <script src="js/tema.js"></script>
+    <link rel="icon" type="image/svg+xml" href="img/logo-dark.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="topo">
+        <a class="logo" href="index.html" aria-label="Rastro, página inicial">
+            <img class="logo-escuro" src="img/logo-dark.svg" alt="" height="80">
+            <img class="logo-claro" src="img/logo-light.svg" alt="" height="80">
+        </a>
+
+        <nav aria-label="Navegação principal">
+            <ul>
+                <li><a href="analisador.html">Analisar</a></li>
+                <li><a href="denuncia.html" aria-current="page">Caí no golpe</a></li>
+                <li><a href="golpes.html">Golpes</a></li>
+                <li><a href="index.html#sobre">Sobre</a></li>
+            </ul>
+        </nav>
+
+        <button id="botao-tema" class="botao-tema" type="button" aria-label="Mudar para o tema claro">
+            <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <span id="texto-tema">Escuro</span>
+        </button>
+    </header>
+
+    <main>
+        <h1>Caí no golpe, e agora?</h1>
+        <p class="intro">Em caso de cair em um golpe, agir rápido ajuda. Marque o que aconteceu e o Rastro mostra os passos pro seu caso.</p>
+
+        <fieldset class="situacoes">
+            <legend>O que aconteceu?</legend>
+            <label><input type="checkbox" id="situacao-dinheiro"> Mandei dinheiro (Pix, boleto, cartão ou transferência)</label>
+            <label><input type="checkbox" id="situacao-dados"> Passei senha, código ou outros dados</label>
+            <label><input type="checkbox" id="situacao-link"> Cliquei num link, abri um arquivo ou instalei algo</label>
+        </fieldset>
+
+        <p id="progresso" class="progresso" aria-live="polite"></p>
+
+        <div id="passos"></div>
+
+        <div class="acoes-form">
+            <button id="recomecar" class="botao botao-secundario" type="button">Recomeçar</button>
+        </div>
+
+        <section id="onde-procurar">
+            <h2>Onde procurar ajuda</h2>
+            <ul class="lista-simples">
+                <li><strong>Seu banco:</strong> sempre pelo número do app ou do cartão, nunca por um número que veio numa mensagem.</li>
+                <li><strong>Boletim de ocorrência:</strong> pesquise &ldquo;delegacia virtual&rdquo; com o nome do seu estado, ou vá a uma delegacia.</li>
+                <li><strong>Registros financeiros:</strong> o <a href="https://registrato.bcb.gov.br/" target="_blank" rel="noopener noreferrer">Registrato</a>, do Banco Central.</li>
+                <li><strong>Guia completo:</strong> o fascículo <a href="https://cartilha.cert.br/fasciculos/#golpes-o-que-fazer" target="_blank" rel="noopener noreferrer">Golpes: Caiu? Veja o que Fazer</a>, do CERT.br.</li>
+            </ul>
+        </section>
+
+        <section id="em-breve">
+            <h2>E as autoridades?</h2>
+            <p>O Rastro ainda não encaminha ocorrência pra polícia nem pra nenhum órgão. Por enquanto, o caminho é pelos canais acima. A ideia é, no futuro, criar um canal pra ajudar a levar esses casos até as autoridades, mas isso ainda não existe.</p>
+        </section>
+
+        <p class="fonte">Passos baseados no fascículo &ldquo;Golpes: Caiu? Veja o que Fazer&rdquo; (CERT.br/NIC.br, maio de 2026) e nas regras do MED do Banco Central, conferidos em dezembro de 2026. As regras podem mudar, então confirme tudo com o seu banco.</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Rastro. Projeto do Hackathon de Natal Papo de Dev RJ 2026. Exemplos fictícios. Não substitui orientação profissional.</p>
+    </footer>
+
+    <script src="js/checklist.js"></script>
+</body>
+</html>
