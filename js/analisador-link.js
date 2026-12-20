@@ -1,5 +1,17 @@
+
 (function () {
     "use strict";
+
+    const TLDTS = (typeof module !== "undefined" && module.exports)
+        ? require("./vendor/tldts.umd.min.js")
+        : (typeof window !== "undefined" ? window.tldts : null);
+
+    if (!TLDTS || typeof TLDTS.getDomain !== "function" ||
+        typeof TLDTS.getSubdomain !== "function") {
+        throw new Error(
+            "Rastro: biblioteca tldts não carregada ou incompatível. Verifique a ordem dos scripts."
+        );
+    }
 
     const LIMITE_MEDIO_LINK = 3;
     const LIMITE_ALTO_LINK = 6;
@@ -22,8 +34,6 @@
     ];
 
     const PALAVRAS_COMUNS = ["correio"];
-
-    const SEGUNDO_NIVEL_PAIS = ["com", "net", "org", "gov", "edu", "mil", "co"];
 
     const MARCAS = [
         { nome: "Nubank", chaves: ["nubank"], oficiais: ["nubank.com.br"] },
@@ -49,7 +59,8 @@
         { nome: "Twitter", chaves: ["twitter"], oficiais: ["twitter.com"] }
     ];
 
-    const PALAVRAS_DE_GOLPE = /(atualiz[a-z]*|cadastro|seguranca|verific[a-z]*|confirm[a-z]*|regulariz[a-z]*|desbloque[a-z]*|libera[a-z]*|resgat[a-z]*|premio|promocao|suporte|urgente)/g;
+    const PALAVRAS_DE_GOLPE =
+        /(atualiz[a-z]*|cadastro|seguranca|verific[a-z]*|confirm[a-z]*|regulariz[a-z]*|desbloque[a-z]*|libera[a-z]*|resgat[a-z]*|premio|promocao|suporte|urgente)/g;
 
     const RESUMOS_LINK = {
         alto: "Esse endereço tem sinais fortes de golpe. Não abra. Se precisar entrar no serviço, digite o endereço oficial direto no navegador ou use o app.",
@@ -58,7 +69,13 @@
     };
 
     function vazio(resumo) {
-        return { nivel: "baixo", pontos: 0, sinais: [], resumo: resumo, vazio: true };
+        return {
+            nivel: "baixo",
+            pontos: 0,
+            sinais: [],
+            resumo: resumo,
+            vazio: true
+        };
     }
 
     function semAcento(texto) {
@@ -68,26 +85,43 @@
     function extrairHostBruto(texto) {
         let s = texto.replace(/^[a-z][a-z0-9+.-]*:\/\//i, "");
         const fim = s.search(/[\/?#]/);
-        if (fim !== -1) s = s.slice(0, fim);
+
+        if (fim !== -1) {
+            s = s.slice(0, fim);
+        }
+
         const arroba = s.lastIndexOf("@");
-        if (arroba !== -1) s = s.slice(arroba + 1);
-        if (s.charAt(0) !== "[") s = s.replace(/:\d*$/, "");
+
+        if (arroba !== -1) {
+            s = s.slice(arroba + 1);
+        }
+
+        if (s.charAt(0) !== "[") {
+            s = s.replace(/:\d*$/, "");
+        }
+
         return s.toLowerCase();
     }
 
     function esqueleto(host) {
         let saida = "";
-        for (const c of semAcento(host)) saida += CONFUSAVEIS[c] || c;
+
+        for (const c of semAcento(host)) {
+            saida += CONFUSAVEIS[c] || c;
+        }
+
         return saida;
     }
 
     function alfabetoDaLetra(c) {
         const n = c.charCodeAt(0);
+
         if (n >= 97 && n <= 122) return "latino";
         if (n >= 0xc0 && n <= 0x24f) return "latino";
         if (n >= 0x370 && n <= 0x3ff) return "grego";
         if (n >= 0x400 && n <= 0x52f) return "cirilico";
         if (n >= 0x530 && n <= 0x58f) return "armenio";
+
         return null;
     }
 
@@ -103,12 +137,20 @@
 
             for (const c of rotulo) {
                 const alfabeto = alfabetoDaLetra(c);
-                if (alfabeto === "latino") latino = true;
-                else if (alfabeto) {
+
+                if (alfabeto === "latino") {
+                    latino = true;
+                } else if (alfabeto) {
                     naoLatino = true;
+
                     if (CONFUSAVEIS[c]) {
-                        if (!trocas.some(function (t) { return t.letra === c; })) {
-                            trocas.push({ letra: c, parece: CONFUSAVEIS[c] });
+                        if (!trocas.some(function (t) {
+                            return t.letra === c;
+                        })) {
+                            trocas.push({
+                                letra: c,
+                                parece: CONFUSAVEIS[c]
+                            });
                         }
                     } else {
                         naoLatinoTodoParecido = false;
@@ -116,22 +158,38 @@
                 }
             }
 
-            if (latino && naoLatino) misturado = true;
-            if (!latino && naoLatino && naoLatinoTodoParecido) todasParecidas = true;
+            if (latino && naoLatino) {
+                misturado = true;
+            }
+
+            if (!latino && naoLatino && naoLatinoTodoParecido) {
+                todasParecidas = true;
+            }
         });
 
-        return { suspeito: misturado || todasParecidas, trocas: trocas };
+        return {
+            suspeito: misturado || todasParecidas,
+            trocas: trocas
+        };
     }
 
-    function dominioPrincipal(host) {
-        const partes = host.split(".");
-        if (partes.length <= 2) return host;
-        const ultimo = partes[partes.length - 1];
-        const penultimo = partes[partes.length - 2];
-        if (ultimo.length === 2 && SEGUNDO_NIVEL_PAIS.indexOf(penultimo) !== -1) {
-            return partes.slice(-3).join(".");
-        }
-        return partes.slice(-2).join(".");
+    // Identifica o domínio registrável e seus subdomínios usando a PSL.
+    function obterDadosDominio(host) {
+        const dominio = TLDTS.getDomain(host, {
+            allowPrivateDomains: true
+        });
+
+        const subdominio = TLDTS.getSubdomain(host, {
+            allowPrivateDomains: true
+        });
+
+        return {
+            principal: dominio || host,
+            subdominio: subdominio || "",
+            quantidadeSubdominios: subdominio
+                ? subdominio.split(".").length
+                : 0
+        };
     }
 
     function ehDominioOficial(host, oficiais) {
@@ -142,57 +200,95 @@
 
     function distanciaLevenshtein(a, b) {
         const d = [];
+
         for (let i = 0; i <= a.length; i++) {
             d[i] = [i];
         }
+
         for (let j = 1; j <= b.length; j++) {
             d[0][j] = j;
         }
+
         for (let i = 1; i <= a.length; i++) {
             for (let j = 1; j <= b.length; j++) {
-                const custo = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
-                d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + custo);
-                if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) {
-                    d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+                const custo =
+                    a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+
+                d[i][j] = Math.min(
+                    d[i - 1][j] + 1,
+                    d[i][j - 1] + 1,
+                    d[i - 1][j - 1] + custo
+                );
+
+                if (
+                    i > 1 &&
+                    j > 1 &&
+                    a.charAt(i - 1) === b.charAt(j - 2) &&
+                    a.charAt(i - 2) === b.charAt(j - 1)
+                ) {
+                    d[i][j] = Math.min(
+                        d[i][j],
+                        d[i - 2][j - 2] + 1
+                    );
                 }
             }
         }
+
         return d[a.length][b.length];
     }
 
     function variantesDisfarcadas(parte) {
         const lista = [parte];
+
         const trocas = [
             parte.replace(/0/g, "o").replace(/1/g, "l").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s"),
             parte.replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s"),
             parte.replace(/rn/g, "m")
         ];
+
         trocas.forEach(function (v) {
-            if (lista.indexOf(v) === -1) lista.push(v);
+            if (lista.indexOf(v) === -1) {
+                lista.push(v);
+            }
         });
+
         return lista;
     }
 
     function menorDistancia(parte, chave) {
         let menor = Infinity;
+
         variantesDisfarcadas(parte).forEach(function (v) {
             const d = distanciaLevenshtein(v, chave);
-            if (d < menor) menor = d;
+
+            if (d < menor) {
+                menor = d;
+            }
         });
+
         return menor;
     }
 
     function nivelPorPontos(pontos) {
         if (pontos >= LIMITE_ALTO_LINK) return "alto";
         if (pontos >= LIMITE_MEDIO_LINK) return "medio";
+
         return "baixo";
     }
 
     function montarResultado(sinais, dominio) {
         let pontos = 0;
-        sinais.forEach(function (s) { pontos += s.pontos; });
-        sinais.sort(function (a, b) { return b.pontos - a.pontos; });
+
+        sinais.forEach(function (s) {
+            pontos += s.pontos;
+        });
+
+        sinais.sort(function (a, b) {
+            return b.pontos - a.pontos;
+        });
+
         const nivel = nivelPorPontos(pontos);
+
         return {
             nivel: nivel,
             pontos: pontos,
@@ -206,9 +302,17 @@
     function analisarLink(texto) {
         const bruto = String(texto || "").trim();
 
-        if (!bruto) return vazio("Cole um endereço para analisar.");
-        if (/\s/.test(bruto)) return vazio("Isso não parece um endereço só. Cole apenas o link, sem texto em volta.");
-        if (bruto.length > 2000) return vazio("Esse endereço é grande demais para analisar aqui.");
+        if (!bruto) {
+            return vazio("Cole um endereço para analisar.");
+        }
+
+        if (/\s/.test(bruto)) {
+            return vazio("Isso não parece um endereço só. Cole apenas o link, sem texto em volta.");
+        }
+
+        if (bruto.length > 2000) {
+            return vazio("Esse endereço é grande demais para analisar aqui.");
+        }
 
         if (/^(javascript|data|vbscript|file):/i.test(bruto)) {
             return montarResultado([{
@@ -220,11 +324,13 @@
         }
 
         const temEsquema = /^[a-z][a-z0-9+.-]*:\/\//i.test(bruto);
+
         if (temEsquema && !/^https?:\/\//i.test(bruto)) {
             return vazio("O Rastro só analisa endereços que começam com http ou https.");
         }
 
         let u;
+
         try {
             u = new URL(temEsquema ? bruto : "http://" + bruto);
         } catch (e) {
@@ -233,6 +339,7 @@
 
         const hostBruto = extrairHostBruto(bruto);
         const host = u.hostname;
+
         const ehIpv4 = /^\d{1,3}(\.\d{1,3}){3}$/.test(host);
         const ehIpv6 = host.charAt(0) === "[";
 
@@ -240,14 +347,24 @@
             return vazio("Isso não parece um endereço de site. Faltou algo como .com ou .com.br?");
         }
 
+        const dadosDominio = (!ehIpv4 && !ehIpv6)
+            ? obterDadosDominio(host)
+            : {
+                principal: host,
+                subdominio: "",
+                quantidadeSubdominios: 0
+            };
+
         const sinais = [];
         const parecido = esqueleto(hostBruto);
 
         const alfabetos = analisarAlfabetos(hostBruto);
+
         if (alfabetos.suspeito) {
             const exemplos = alfabetos.trocas.slice(0, 3).map(function (t) {
                 return "“" + t.letra + "” no lugar de “" + t.parece + "”";
             }).join(", ");
+
             sinais.push({
                 id: "homografo",
                 titulo: "Usa letras de outro alfabeto que parecem normais",
@@ -258,7 +375,10 @@
             });
         }
 
-        const temPunycode = host.split(".").some(function (r) { return r.indexOf("xn--") === 0; });
+        const temPunycode = host.split(".").some(function (r) {
+            return r.indexOf("xn--") === 0;
+        });
+
         if (temPunycode) {
             sinais.push({
                 id: "punycode",
@@ -287,6 +407,7 @@
         }
 
         const hostSemWww = host.replace(/^www\./, "");
+
         if (ENCURTADORES.indexOf(hostSemWww) !== -1) {
             sinais.push({
                 id: "encurtador",
@@ -299,35 +420,69 @@
         if (!ehIpv4 && !ehIpv6) {
             const semHifen = esqueleto(hostBruto).replace(/-/g, "");
             const apontadas = [];
+
             MARCAS.some(function (marca) {
-                const citada = marca.chaves.some(function (c) { return semHifen.indexOf(c) !== -1; });
+                const citada = marca.chaves.some(function (c) {
+                    return semHifen.indexOf(c) !== -1;
+                });
+
                 if (citada && !ehDominioOficial(host, marca.oficiais)) {
                     apontadas.push(marca.nome);
+
                     sinais.push({
                         id: "marca_em_dominio_errado",
                         titulo: "Usa o nome de uma empresa em um site que não é dela",
                         pontos: 6,
-                        explicacao: "O endereço lembra o " + marca.nome + ", mas o site é " + dominioPrincipal(host) + ". O endereço oficial termina em " + marca.oficiais[0] + "."
+                        explicacao: "O endereço lembra o " + marca.nome + ", mas o site é " + dadosDominio.principal + ". O endereço oficial termina em " + marca.oficiais[0] + "."
                     });
+
                     return true;
                 }
+
                 return false;
             });
 
-            const partes = esqueleto(hostBruto).split(/[.-]/).slice(0, -1).filter(function (p) {
-                return p.length >= 4 && p !== "www" && !/^\d+$/.test(p) && PALAVRAS_COMUNS.indexOf(p) === -1;
-            });
+            const partes = esqueleto(hostBruto)
+                .split(/[.-]/)
+                .slice(0, -1)
+                .filter(function (p) {
+                    return p.length >= 4 &&
+                        p !== "www" &&
+                        !/^\d+$/.test(p) &&
+                        PALAVRAS_COMUNS.indexOf(p) === -1;
+                });
+
             let achouParecido = false;
+
             MARCAS.forEach(function (marca) {
-                if (achouParecido || apontadas.indexOf(marca.nome) !== -1 || ehDominioOficial(host, marca.oficiais)) return;
+                if (
+                    achouParecido ||
+                    apontadas.indexOf(marca.nome) !== -1 ||
+                    ehDominioOficial(host, marca.oficiais)
+                ) {
+                    return;
+                }
+
                 marca.chaves.forEach(function (chave) {
-                    if (achouParecido || chave.length < 5) return;
+                    if (achouParecido || chave.length < 5) {
+                        return;
+                    }
+
                     const limite = chave.length >= 9 ? 2 : 1;
+
                     partes.forEach(function (parte) {
-                        if (achouParecido || parte === chave) return;
-                        if (menorDistancia(parte, chave) > limite) return;
+                        if (achouParecido || parte === chave) {
+                            return;
+                        }
+
+                        if (menorDistancia(parte, chave) > limite) {
+                            return;
+                        }
+
                         achouParecido = true;
+
                         const diferenca = distanciaLevenshtein(parte, chave);
+
                         sinais.push({
                             id: "nome_parecido_com_marca",
                             titulo: "Nome quase igual ao de uma empresa",
@@ -339,16 +494,18 @@
             });
 
             const rotulos = host.split(".");
-            if (rotulos.length >= 5) {
+
+            if (dadosDominio.quantidadeSubdominios >= 2) {
                 sinais.push({
                     id: "muitos_subdominios",
                     titulo: "Endereço com muitas partes",
                     pontos: 2,
-                    explicacao: "Golpistas empilham várias partes no começo do endereço pra o nome de uma empresa aparecer logo de cara. O que manda é a parte final: " + dominioPrincipal(host) + "."
+                    explicacao: "Golpistas empilham várias partes no começo do endereço pra o nome de uma empresa aparecer logo de cara. O que manda é a parte final: " + dadosDominio.principal + "."
                 });
             }
 
             const hifens = (hostBruto.match(/-/g) || []).length;
+
             if (hifens >= 3) {
                 sinais.push({
                     id: "muitos_hifens",
@@ -359,6 +516,7 @@
             }
 
             const terminacao = rotulos[rotulos.length - 1];
+
             if (TLDS_COMUNS_EM_GOLPE.indexOf(terminacao) !== -1) {
                 sinais.push({
                     id: "terminacao_comum_em_golpe",
@@ -370,14 +528,21 @@
         }
 
         const noHost = semAcento(hostBruto).match(PALAVRAS_DE_GOLPE) || [];
-        const noCaminho = semAcento(safeDecode(u.pathname + u.search).toLowerCase()).match(PALAVRAS_DE_GOLPE) || [];
+
+        const noCaminho = semAcento(
+            safeDecode(u.pathname + u.search).toLowerCase()
+        ).match(PALAVRAS_DE_GOLPE) || [];
+
         const achadas = unicas(noHost.concat(noCaminho)).slice(0, 3);
+
         if (achadas.length) {
             sinais.push({
                 id: "palavras_de_golpe",
                 titulo: "Palavras comuns em páginas falsas",
                 pontos: noHost.length ? 2 : 1,
-                explicacao: "O endereço tem palavras como " + achadas.map(function (p) { return "“" + p + "”"; }).join(", ") + ", que golpistas usam pra parecer algo oficial. Sozinhas não provam nada, mas somam."
+                explicacao: "O endereço tem palavras como " + achadas.map(function (p) {
+                    return "“" + p + "”";
+                }).join(", ") + ", que golpistas usam pra parecer algo oficial. Sozinhas não provam nada, mas somam."
             });
         }
 
@@ -403,17 +568,25 @@
     }
 
     function safeDecode(texto) {
-        try { return decodeURIComponent(texto); } catch (e) { return texto; }
+        try {
+            return decodeURIComponent(texto);
+        } catch (e) {
+            return texto;
+        }
     }
 
     function unicas(lista) {
-        return lista.filter(function (item, i) { return lista.indexOf(item) === i; });
+        return lista.filter(function (item, i) {
+            return lista.indexOf(item) === i;
+        });
     }
 
     const raiz = typeof window !== "undefined" ? window : globalThis;
     raiz.analisarLink = analisarLink;
 
     if (typeof module !== "undefined" && module.exports) {
-        module.exports = { analisarLink: analisarLink };
+        module.exports = {
+            analisarLink: analisarLink
+        };
     }
 })();
