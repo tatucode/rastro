@@ -1,30 +1,48 @@
-# Rastro — Documentação do Projeto
+# Rastro
 
+**Ferramenta de rastreamento e prevenção de golpes digitais.**
+
+## Documentação do Projeto
 ## 1. O que motivou a criação do projeto?
 
-O Rastro nasceu da percepção de que golpes digitais podem atingir qualquer pessoa, independentemente de sua idade, experiência ou conhecimento sobre tecnologia.
+O Rastro surgiu da percepção de que golpes digitais representam um risco para pessoas com diferentes idades, experiências e níveis de conhecimento tecnológico.
 
-Mensagens falsas, links maliciosos, tentativas de roubo de dados e golpes que utilizam informações pessoais são alguns exemplos de situações que podem causar prejuízos financeiros e comprometer a segurança das vítimas.
+Mensagens fraudulentas, links falsos, tentativas de roubo de dados e abordagens que exploram a confiança das pessoas são exemplos de situações que podem causar prejuízos financeiros e comprometer informações pessoais.
 
-A proposta do projeto é oferecer uma ferramenta acessível que ajude as pessoas a identificar possíveis sinais de fraude antes de tomar uma decisão, além de orientar quem já foi vítima de um golpe sobre as primeiras medidas que pode adotar.
+Além da exposição a essas ameaças, muitas pessoas encontram dificuldades para reconhecer sinais de fraude e, quando são vítimas, nem sempre sabem quais medidas tomar ou onde procurar ajuda.
 
-O objetivo não é substituir ferramentas profissionais de segurança, instituições financeiras ou autoridades, mas contribuir para a educação digital e a prevenção de golpes.
+Diante desse cenário, surgiu a proposta de desenvolver uma plataforma acessível que reúna recursos de análise, educação e orientação. O objetivo é facilitar o reconhecimento de possíveis golpes, explicar como essas abordagens funcionam e apresentar caminhos para quem precisa agir após uma fraude.
 
 ## 2. Qual é o impacto social do projeto?
 
-O Rastro busca contribuir para a conscientização e a proteção dos usuários no ambiente digital.
+O **Rastro — Ferramenta de rastreamento e prevenção de golpes digitais** surgiu da percepção de que golpes digitais representam um risco para pessoas com diferentes idades, experiências e níveis de conhecimento tecnológico.
 
-Seu impacto social está relacionado a três pontos principais:
+O projeto foi desenvolvido considerando três públicos principais:
 
-- **Prevenção:** ajudar as pessoas a reconhecer sinais suspeitos em mensagens e links antes de interagir com eles.
-- **Educação digital:** apresentar exemplos de golpes, explicar como funcionam e mostrar quais comportamentos podem indicar uma tentativa de fraude.
-- **Orientação às vítimas:** disponibilizar um checklist com medidas que podem ser adotadas por quem já caiu em um golpe, organizadas de acordo com a situação e a urgência.
+- **Pessoas com pouco conhecimento técnico:** podem ter dificuldade para reconhecer mensagens fraudulentas, identificar endereços falsos e compreender técnicas de engenharia social. O Rastro procura tornar esses sinais mais compreensíveis por meio de análises acompanhadas de explicações.
+- **Pessoas expostas a tentativas de fraude:** podem utilizar os analisadores e a biblioteca educativa para compreender características comuns de golpes e adotar uma postura mais cautelosa antes de clicar em links, compartilhar informações ou realizar pagamentos.
+- **Pessoas que já foram vítimas:** podem encontrar orientações iniciais por meio do checklist, que organiza medidas relacionadas à proteção de contas, contato com instituições financeiras, preservação de evidências e acesso a canais externos de ajuda e denúncia.
 
-A ferramenta foi pensada para ser simples e acessível, inclusive para pessoas que não possuem conhecimentos técnicos sobre segurança da informação.
+Um dos aspectos da contribuição social do Rastro está em reunir, em um único ambiente, informações que normalmente exigiriam que a vítima procurasse diferentes instituições e serviços por conta própria. Ao apresentar caminhos para registrar ocorrências, comunicar fraudes e denunciar perfis ou conteúdos em plataformas digitais, o projeto facilita o acesso a orientações e aos canais adequados para cada situação.
+
+O benefício esperado está na possibilidade de ajudar os usuários a reconhecer sinais de risco, compreender melhor as abordagens utilizadas por criminosos e identificar medidas de prevenção e encaminhamento diante de uma fraude.
+
+Para verificar esse benefício, o projeto poderá ser submetido a uma avaliação de usabilidade e compreensão com participantes voluntários, utilizando exclusivamente situações fictícias. A avaliação poderá considerar os seguintes indicadores:
+
+1. **Reconhecimento de sinais suspeitos:** comparar a quantidade de características de fraude identificadas pelos participantes antes e depois de utilizarem o Rastro.
+2. **Compreensão das explicações:** verificar se os participantes conseguem compreender e explicar os motivos pelos quais uma mensagem ou um link apresenta sinais de alerta.
+3. **Identificação de medidas preventivas e de orientação:** apresentar situações simuladas e observar se os participantes reconhecem ações adequadas, como não compartilhar códigos, evitar pagamentos suspeitos, preservar evidências e identificar canais apropriados de ajuda e denúncia.
+4. **Facilidade de utilização:** observar se os usuários conseguem acessar e utilizar as funcionalidades principais sem auxílio externo.
+
+Os resultados dessa avaliação poderão indicar se a ferramenta está contribuindo para a compreensão dos riscos, para a identificação de medidas de proteção e para a tomada de decisões mais conscientes no ambiente digital.
+
+O Rastro busca tornar a segurança digital mais acessível, oferecendo ferramentas de análise, conteúdos educativos e orientações práticas que auxiliam as pessoas a reconhecer situações suspeitas, agir com mais consciência e encontrar caminhos para buscar ajuda. Dessa forma, o projeto contribui para a disseminação do conhecimento sobre segurança da informação e para a construção de uma cultura de prevenção contra golpes digitais.
 
 ## 3. Como o projeto funciona?
 
-O Rastro é uma aplicação web desenvolvida com HTML, CSS e JavaScript puro, sem necessidade de instalação ou cadastro.
+O Rastro é uma ferramenta web de rastreamento e prevenção de golpes digitais, desenvolvida com HTML, CSS e JavaScript puro. A aplicação pode ser acessada diretamente pelo navegador, sem necessidade de instalação ou cadastro.
+
+A interface foi desenvolvida para se adaptar a diferentes tamanhos de tela. Sua responsividade foi verificada por meio de testes realizados em dispositivos móveis, permitindo a utilização da plataforma em diferentes contextos de acesso.
 
 A aplicação possui três áreas principais:
 
@@ -72,19 +90,22 @@ Os cenários, nomes e dados utilizados são fictícios e têm finalidade exclusi
 
 Essa área foi desenvolvida para orientar pessoas que já sofreram algum tipo de fraude.
 
-O usuário pode selecionar situações relacionadas ao ocorrido e acompanhar um checklist de medidas recomendadas.
+O usuário pode selecionar situações relacionadas ao ocorrido e acompanhar um checklist de medidas recomendadas, organizado de acordo com a urgência das ações e as características da situação informada.
 
 Entre as orientações estão ações relacionadas a:
 
 - Contato com a instituição financeira, quando houver movimentação ou prejuízo financeiro.
 - Proteção de contas e alteração de credenciais comprometidas.
 - Preservação de evidências, como mensagens, comprovantes e registros.
-- Orientações para buscar os canais oficiais adequados.
-- Consulta a recursos de segurança e orientação, como os disponibilizados pelo CERT.br e pelo Banco Central.
+- Registro de boletim de ocorrência.
+- Denúncia de perfis, números ou conteúdos diretamente nas plataformas digitais.
+- Busca por canais externos de ajuda e comunicação de ocorrências, como os disponibilizados pela Polícia Civil, Polícia Federal e serviços especializados.
+
+A seção também reúne links para recursos de orientação e consulta, como o Registrato, do Banco Central, e o material educativo do CERT.br.
 
 O checklist possui acompanhamento de progresso e utiliza o armazenamento local do navegador (`localStorage`) para preservar o estado das marcações.
 
-O Rastro não registra boletins de ocorrência, não encaminha denúncias automaticamente e não possui integração direta com bancos ou autoridades.
+Os canais apresentados são externos: o Rastro orienta o usuário sobre onde procurar ajuda, mas não recebe denúncias, não registra boletins de ocorrência e não encaminha relatos automaticamente às instituições ou autoridades.
 
 ## 4. Origem dos dados e funcionamento da análise
 
@@ -98,51 +119,62 @@ Os exemplos utilizados na aplicação são fictícios. Os domínios com termina�
 
 As regras foram desenvolvidas com base em características conhecidas de golpes digitais e em referências sobre segurança da informação, identificação de phishing, vazamento de dados, estrutura de URLs e comparação de sequências de caracteres.
 
+Os links externos disponíveis na área "Caí no golpe" são utilizados para direcionar o usuário a serviços e materiais de orientação. Eles não participam do processamento nem da classificação das mensagens e dos endereços analisados.
+
 ## 5. Limitações conhecidas
 
-O Rastro é uma ferramenta educativa e de apoio à identificação de possíveis sinais de fraude. Portanto, seus resultados não devem ser interpretados como uma garantia de segurança ou como uma confirmação definitiva de que determinado conteúdo é malicioso.
+O Rastro utiliza regras próprias de análise para identificar possíveis sinais de golpes digitais em mensagens e endereços eletrônicos. Como toda solução baseada em critérios de identificação, sua capacidade de reconhecimento depende das características analisadas e das regras implementadas.
 
-Entre suas limitações estão:
+Atualmente, o analisador de links utiliza uma lista interna de 21 marcas e não realiza consultas a bases externas de reputação ou inteligência de ameaças em tempo real. Por isso, determinados domínios fraudulentos podem não apresentar sinais suficientes para serem identificados, assim como conteúdos legítimos podem eventualmente apresentar características consideradas suspeitas.
 
-- A lista interna de marcas possui apenas 21 entradas e pode não identificar imitações de marcas que não estejam cadastradas.
-- Domínios recém-registrados ou ainda desconhecidos podem não apresentar características identificáveis pelas regras atuais.
-- Páginas fraudulentas podem estar hospedadas em domínios legítimos ou comprometidos, dificultando sua identificação apenas pela análise do endereço.
-- As regras podem gerar falsos positivos, classificando conteúdos legítimos como suspeitos.
-- Também podem ocorrer falsos negativos, quando uma tentativa de fraude não apresenta os padrões reconhecidos pelo analisador.
-- Não existe consulta a bases de reputação ou inteligência de ameaças em tempo real.
+A ferramenta também não garante que um endereço ou uma mensagem classificados como de baixo risco sejam seguros. Seus resultados devem ser utilizados como apoio à análise e à tomada de decisões, e não como confirmação definitiva da legitimidade de um conteúdo.
 
-Por esse motivo, uma classificação de baixo risco não significa que um link ou uma mensagem seja necessariamente seguro.
+Quanto à área de orientação, os canais de ajuda e denúncia apresentados são serviços externos, sujeitos aos procedimentos e critérios das respectivas instituições. O Rastro facilita o acesso a esses recursos, mas não realiza o registro ou o encaminhamento automático de ocorrências.
 
 ## 6. Escalabilidade e possibilidades futuras
 
-O projeto foi estruturado de maneira que suas funcionalidades possam receber melhorias e novas implementações.
+O Rastro foi estruturado de maneira que suas funcionalidades possam receber melhorias e novas implementações.
+
+Por ser uma aplicação web, pode ser disponibilizado por meio de um endereço eletrônico, permitindo que diferentes públicos acessem seus recursos diretamente pelo navegador, sem precisar instalar um programa.
+
+A responsividade da interface também favorece sua utilização em computadores e dispositivos móveis, ampliando as possibilidades de acesso.
+
+A organização das funcionalidades em áreas distintas permite que os analisadores, os conteúdos educativos e as orientações para vítimas sejam aprimorados de maneira gradual, acompanhando o surgimento de novas abordagens de fraude e necessidades dos usuários.
 
 Entre as possibilidades de evolução estão:
 
 - Ampliação da lista de marcas e instituições utilizadas na comparação de domínios.
 - Aprimoramento das regras de identificação de mensagens e links suspeitos.
 - Inclusão de novas categorias de golpes na biblioteca educativa.
-- Ampliação das orientações para vítimas.
-- Desenvolvimento de um diretório de canais oficiais de atendimento e denúncia.
+- Ampliação e atualização dos canais externos de ajuda e denúncia.
+- Expansão das orientações destinadas a pessoas que já foram vítimas.
 - Possíveis integrações com fontes externas confiáveis de inteligência sobre ameaças, mediante avaliação técnica e de privacidade.
 
 Essas possibilidades representam melhorias futuras e não funcionalidades atualmente disponíveis na aplicação.
 
 ## 7. Pitch do projeto
 
-O Rastro é uma ferramenta web criada para ajudar pessoas a reconhecer possíveis golpes digitais e saber como agir diante dessas situações.
+**Um clique pode ser suficiente para iniciar um golpe. Saber identificar o risco e como agir pode fazer toda a diferença.**
 
-Com ele, o usuário pode analisar mensagens e links suspeitos, conhecer exemplos educativos de fraudes e acessar um checklist com orientações para quem já foi vítima.
+O Rastro nasceu para enfrentar um problema cada vez mais presente na vida dos brasileiros: a dificuldade de reconhecer fraudes digitais e encontrar orientação confiável diante delas.
 
-A proposta é transformar conceitos de segurança da informação em orientações simples, acessíveis e úteis no cotidiano.
+É uma plataforma web gratuita que reúne três frentes em uma única experiência: **análise, educação e orientação.**
 
-Mais do que identificar possíveis ameaças, o Rastro busca incentivar uma postura mais consciente e preventiva no ambiente digital.
+Com o Rastro, o usuário pode analisar mensagens e links suspeitos, entender como diferentes golpes funcionam por meio de exemplos educativos e acessar um checklist de orientações para situações em que já tenha sido vítima.
+
+A plataforma também reúne caminhos para buscar ajuda e denunciar fraudes em canais externos, aproximando o usuário de instituições, autoridades e serviços que podem receber seu relato.
+
+Seu diferencial está em conectar o momento anterior ao golpe, quando é necessário reconhecer uma ameaça, ao momento posterior, quando a vítima precisa entender o que fazer e onde procurar ajuda.
+
+O Rastro transforma conhecimento de segurança da informação em uma experiência acessível, prática e gratuita, colocando informação e orientação ao alcance de mais pessoas.
+
+**Porque segurança digital não deve ser um conhecimento restrito a quem entende de tecnologia. Deve ser acessível a todos.**
 
 ## 8. Uso de inteligência artificial
 
 Durante o desenvolvimento do projeto, foi utilizada inteligência artificial como ferramenta de apoio para auxiliar na elaboração, organização e revisão de partes do código e da documentação.
 
-A ferramenta Claude foi utilizada como apoio ao processo de desenvolvimento. As decisões sobre a proposta, as funcionalidades, a estrutura e a direção do projeto foram conduzidas pelo autor.
+As ferramentas Claude e ChatGPT foram utilizadas como apoio ao processo de desenvolvimento. As decisões sobre a proposta, as funcionalidades, a estrutura e a direção do projeto foram conduzidas pelo autor.
 
 A inteligência artificial foi utilizada como recurso auxiliar, não como integrante da equipe ou autora independente do projeto.
 
@@ -163,6 +195,7 @@ A inteligência artificial foi utilizada como recurso auxiliar, não como integr
 ### Checklist — Caí no golpe
 
 ![Checklist Caí no golpe](imagens/rastro-checklist.png)
+![Checklist Caí no golpe](imagens/rastro-checklist-2.png)
 
 ### Biblioteca educativa — Golpes
 
