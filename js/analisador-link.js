@@ -487,7 +487,7 @@
                         }
 
                         // Diferença de comprimento maior que o limite não pode passar.
-                        if (Math.abs(parte.length - chave.length) > limite) {
+                        if (Math.abs(parte.length - chave.length) > 1) {
                             return;
                         }
 

@@ -1,3 +1,4 @@
+
 const LIMITE_MEDIO = 3;
 const LIMITE_ALTO = 6;
 
@@ -140,10 +141,10 @@ const SINAIS_MENSAGEM = [
 ];
 
 const RESUMOS_MENSAGEM = {
-alto: "Vários sinais de golpe. Não responda, não clique e não informe nenhum dado. Se a mensagem diz ser do seu banco, ligue você mesmo para o número oficial que está no cartão ou no aplicativo.",
-medio:
+    alto: "Vários sinais de golpe. Não responda, não clique e não informe nenhum dado. Se a mensagem diz ser do seu banco, ligue você mesmo para o número oficial que está no cartão ou no aplicativo.",
+    medio:
     "Há sinais de alerta. Desconfie, não clique em links e confirme por um canal oficial antes de fazer qualquer coisa.",
-baixo:
+    baixo:
     "Nenhum sinal forte foi encontrado, mas isso não garante que a mensagem seja segura. Em caso de dúvida, confirme por um canal oficial.",
 };
 
@@ -156,41 +157,110 @@ function normalizarTexto(texto) {
     .trim();
 }
 
+function ocorrenciaNegada(texto, inicio, trecho) {
+    const antes = texto.slice(0, inicio);
+
+    const inicioFrase = Math.max(
+        antes.lastIndexOf("."),
+        antes.lastIndexOf("!"),
+        antes.lastIndexOf("?"),
+        antes.lastIndexOf(";"),
+        antes.lastIndexOf("\n")
+    );
+
+    const contextoAnterior = antes.slice(inicioFrase + 1).trim();
+
+    const termosDeNegacao = /\b(nao|nunca|jamais)\b/;
+
+    const negacaoAntesDaAcao =
+        /\b(nao|nunca|jamais)\b(?:\s+(?:por favor|me|nos|lhe|te)\b)*\s*$/i
+        .test(contextoAnterior);
+
+    const negacaoDentroDoTrecho =
+        /\b(nao|nunca|jamais)\s+(?:por favor\s+)?(?:envie|enviar|informe|informar|passe|passar|mande|mandar|digite|fale|falar|confirme|confirmar|repasse|faca|fazer|faz|realize|pague|pagar|deposite|depositar)\b/i
+        .test(trecho);
+
+    if (negacaoAntesDaAcao || negacaoDentroDoTrecho) {
+        return true;
+    }
+
+    const negacaoDeNecessidade =
+        termosDeNegacao.test(contextoAnterior) &&
+        /\b(precisa|precisam|necessario|necessaria|deve|deveria)\b/i
+        .test(contextoAnterior);
+
+    return negacaoDeNecessidade;
+}
+
+function padraoTemCorrespondenciaNaoNegada(texto, padrao) {
+    const flags = padrao.flags.includes("g")
+        ? padrao.flags
+        : padrao.flags + "g";
+
+    const regex = new RegExp(padrao.source, flags);
+
+    let resultado;
+
+    while ((resultado = regex.exec(texto)) !== null) {
+        if (!ocorrenciaNegada(texto, resultado.index, resultado[0])) {
+            return true;
+        }
+
+        if (resultado[0].length === 0) {
+            regex.lastIndex++;
+        }
+    }
+
+    return false;
+}
+
 function analisarMensagem(texto) {
     const t = normalizarTexto(texto);
 
-if (!t) {
-    return {
-    nivel: "baixo",
-    pontos: 0,
-    sinais: [],
-    resumo: "Cole uma mensagem para analisar.",
-    vazio: true,
-    };
-}
-
-const sinais = [];
-let pontos = 0;
-
-for (const sinal of SINAIS_MENSAGEM) {
-    if (sinal.padroes.some((padrao) => padrao.test(t))) {
-    sinais.push({
-        id: sinal.id,
-        titulo: sinal.titulo,
-        explicacao: sinal.explicacao,
-        pontos: sinal.pontos,
-    });
-    pontos += sinal.pontos;
+    if (!t) {
+        return {
+            nivel: "baixo",
+            pontos: 0,
+            sinais: [],
+            resumo: "Cole uma mensagem para analisar.",
+            vazio: true,
+        };
     }
-}
 
-sinais.sort((a, b) => b.pontos - a.pontos);
+    const sinais = [];
+    let pontos = 0;
 
-let nivel = "baixo";
-if (pontos >= LIMITE_ALTO) nivel = "alto";
-else if (pontos >= LIMITE_MEDIO) nivel = "medio";
+    for (const sinal of SINAIS_MENSAGEM) {
+        const encontrouSinal = sinal.padroes.some((padrao) =>
+            padraoTemCorrespondenciaNaoNegada(t, padrao)
+        );
 
-return { nivel, pontos, sinais, resumo: RESUMOS_MENSAGEM[nivel], vazio: false };
+        if (encontrouSinal) {
+            sinais.push({
+                id: sinal.id,
+                titulo: sinal.titulo,
+                explicacao: sinal.explicacao,
+                pontos: sinal.pontos,
+            });
+
+            pontos += sinal.pontos;
+        }
+    }
+
+    sinais.sort((a, b) => b.pontos - a.pontos);
+
+    let nivel = "baixo";
+
+    if (pontos >= LIMITE_ALTO) nivel = "alto";
+    else if (pontos >= LIMITE_MEDIO) nivel = "medio";
+
+    return {
+        nivel,
+        pontos,
+        sinais,
+        resumo: RESUMOS_MENSAGEM[nivel],
+        vazio: false,
+    };
 }
 
 if (typeof module !== "undefined" && module.exports) {
