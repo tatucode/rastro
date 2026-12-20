@@ -23,7 +23,7 @@
         {
             id: "pedir-med", bloco: "agora", para: ["dinheiro"],
             titulo: "Se foi Pix, peça pra abrir o MED",
-            texto: "O MED é o Mecanismo Especial de Devolução do Pix. O pedido pode ser feito em até 80 dias depois do Pix, mas quanto antes melhor, porque o bloqueio só alcança o dinheiro que ainda não foi movimentado. Não é devolução garantida. Depois do pedido, o banco tem cerca de uma semana pra analisar o caso."
+            texto: "O MED é o Mecanismo Especial de Devolução do Pix. O pedido pode ser feito em até 80 dias depois do Pix, mas quanto antes melhor. O MED permite que as instituições financeiras tentem bloquear valores disponíveis nas contas envolvidas na fraude. A recuperação pode ser total, parcial ou não acontecer, dependendo da análise e dos recursos disponíveis."
         },
         {
             id: "trocar-senhas", bloco: "agora", para: ["dados"],
@@ -38,7 +38,7 @@
         {
             id: "guardar-provas", bloco: "hoje", para: [],
             titulo: "Guarde as provas",
-            texto: "Prints da conversa, número ou perfil do golpista, comprovantes, links, datas e horários, e o nome de quem te atendeu, se for o caso. Não poste os prints nas redes antes de registrar o boletim de ocorrência."
+            texto: "Guarde prints da conversa, números, perfis, comprovantes, links, datas e horários. Evite publicar dados pessoais ou evidências nas redes sociais. Preserve os arquivos para apresentá-los ao banco e às autoridades."
         },
         {
             id: "registrar-bo", bloco: "hoje", para: [],
