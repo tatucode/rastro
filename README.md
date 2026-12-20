@@ -31,6 +31,7 @@ A plataforma reúne três frentes principais: **análise, educação e orientaç
 - [Desenvolvimento e uso de inteligência artificial](#desenvolvimento-e-uso-de-inteligência-artificial)
 - [Documentação](#documentação)
 - [Licença](#licença)
+- [Acesso ao projeto](#acesso-ao-projeto)
 
 ---
 
@@ -208,6 +209,9 @@ A classificação representa uma avaliação baseada nos critérios implementado
 | Expressões regulares | Identificação de padrões em mensagens. |
 | Unicode | Verificações relacionadas a caracteres potencialmente confundíveis. |
 | LocalStorage | Persistência local do progresso do checklist. |
+| Node.js	| Execução dos testes automatizados. |
+| tldts	| Identificação de domínios e subdomínios com base na Public Suffix List. |
+| GitHub Actions | Automação da execução dos testes. |
 
 O projeto utiliza JavaScript puro, sem frameworks de desenvolvimento frontend ou backend próprio.
 
@@ -273,10 +277,27 @@ Também é possível utilizar a extensão **Live Server**, no Visual Studio Code
 
 ---
 
+## Testes automatizados
+
+O projeto possui testes automatizados para verificar o comportamento dos analisadores de mensagens e links.
+
+Para executá-los localmente, é necessário ter o Node.js instalado.
+
+```bash
+node --test tests/*.test.cjs
+```
+
+Os testes também são executados automaticamente pelo GitHub Actions a cada atualização da branch principal e em solicitações de pull request.
+
+---
+
 ## Estrutura do projeto
 
 ```text
 rastro/
+├── .github/
+│   └── workflows/
+│       └── rastro-tests.yml
 ├── css/
 │   └── style.css
 ├── docs/
@@ -296,17 +317,23 @@ rastro/
 │   ├── golpe-link-encomenda.svg
 │   └── golpe-pos-vazamento.svg
 ├── js/
+│   ├── vendor/
+│   │   └── tldts.umd.min.js
 │   ├── analisador-link.js
 │   ├── analisador-mensagem.js
 │   ├── analisador-ui.js
 │   ├── checklist.js
 │   ├── golpes.js
 │   └── tema.js
+├── tests/
+│   └── rastro.test.cjs
+├── .gitignore
+├── LICENSE
+├── README.md
 ├── analisador.html
 ├── denuncia.html
 ├── golpes.html
-├── index.html
-└── README.md
+└── index.html
 ```
 
 ---
@@ -330,14 +357,12 @@ Para conhecer melhor a proposta, o impacto social, o funcionamento e as decisõe
 [Documentação do projeto — perguntas e respostas](docs/perguntas-projeto.md).
 
 ---
-
 ## Licença
 
-## Licença
+O Rastro é distribuído sob a licença MIT.
 
-Este projeto é distribuído sob a licença MIT.
+Consulte o arquivo [LICENSE](LICENSE) para conhecer os termos de utilização, modificação e distribuição do projeto.
 
-Consulte o arquivo [LICENSE](LICENSE) para conhecer os termos de utilização, modificação e distribuição.
 ## Acesso ao projeto
 
 - **Aplicação publicada:** https://tatucode.com.br
