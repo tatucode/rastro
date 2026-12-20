@@ -464,7 +464,7 @@
                 }
 
                 marca.chaves.forEach(function (chave) {
-                    if (achouParecido || chave.length < 5) {
+                    if (achouParecido || chave.length < 2) {
                         return;
                     }
 
