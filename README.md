@@ -1,3 +1,4 @@
+
 # Rastro
 
 ### Ferramenta de rastreamento e prevenção de golpes digitais.
@@ -27,6 +28,7 @@ A plataforma reúne três frentes principais: **análise, educação e orientaç
 - [Privacidade e tratamento de dados](#privacidade-e-tratamento-de-dados)
 - [Limitações conhecidas](#limitações-conhecidas)
 - [Executando localmente](#executando-localmente)
+- [Testes automatizados](#testes-automatizados)
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Desenvolvimento e uso de inteligência artificial](#desenvolvimento-e-uso-de-inteligência-artificial)
 - [Documentação](#documentação)
@@ -209,8 +211,8 @@ A classificação representa uma avaliação baseada nos critérios implementado
 | Expressões regulares | Identificação de padrões em mensagens. |
 | Unicode | Verificações relacionadas a caracteres potencialmente confundíveis. |
 | LocalStorage | Persistência local do progresso do checklist. |
-| Node.js	| Execução dos testes automatizados. |
-| tldts	| Identificação de domínios e subdomínios com base na Public Suffix List. |
+| Node.js | Execução dos testes automatizados. |
+| tldts | Identificação de domínios e subdomínios com base na Public Suffix List. |
 | GitHub Actions | Automação da execução dos testes. |
 
 O projeto utiliza JavaScript puro, sem frameworks de desenvolvimento frontend ou backend próprio.
@@ -330,6 +332,7 @@ rastro/
 ├── .gitignore
 ├── LICENSE
 ├── README.md
+├── THIRD-PARTY-NOTICES
 ├── analisador.html
 ├── denuncia.html
 ├── golpes.html
@@ -357,11 +360,14 @@ Para conhecer melhor a proposta, o impacto social, o funcionamento e as decisõe
 [Documentação do projeto — perguntas e respostas](docs/perguntas-projeto.md).
 
 ---
+
 ## Licença
 
 O Rastro é distribuído sob a licença MIT.
 
 Consulte o arquivo [LICENSE](LICENSE) para conhecer os termos de utilização, modificação e distribuição do projeto.
+
+---
 
 ## Acesso ao projeto
 
