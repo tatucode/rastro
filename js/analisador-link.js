@@ -1,4 +1,3 @@
-
 (function () {
     "use strict";
 
@@ -255,18 +254,30 @@
         return lista;
     }
 
+    // Retorna a menor distância e a variante que produziu essa distância.
     function menorDistancia(parte, chave) {
         let menor = Infinity;
+        let melhorVariante = parte;
 
         variantesDisfarcadas(parte).forEach(function (v) {
             const d = distanciaLevenshtein(v, chave);
 
             if (d < menor) {
                 menor = d;
+                melhorVariante = v;
             }
         });
 
-        return menor;
+        return {
+            distancia: menor,
+            variante: melhorVariante
+        };
+    }
+
+    // Marcas curtas têm tolerância menor para reduzir falsos positivos.
+    function limiteDistancia(chave) {
+        if (chave.length <= 4) return 1;
+        return 2;
     }
 
     function nivelPorPontos(pontos) {
@@ -446,7 +457,7 @@
                 .split(/[.-]/)
                 .slice(0, -1)
                 .filter(function (p) {
-                    return p.length >= 4 &&
+                    return p.length >= 2 &&
                         p !== "www" &&
                         !/^\d+$/.test(p) &&
                         PALAVRAS_COMUNS.indexOf(p) === -1;
@@ -468,26 +479,31 @@
                         return;
                     }
 
-                    const limite = chave.length >= 9 ? 2 : 1;
+                    const limite = limiteDistancia(chave);
 
                     partes.forEach(function (parte) {
                         if (achouParecido || parte === chave) {
                             return;
                         }
 
-                        if (menorDistancia(parte, chave) > limite) {
+                        // Diferença de comprimento maior que o limite não pode passar.
+                        if (Math.abs(parte.length - chave.length) > limite) {
+                            return;
+                        }
+
+                        const resultado = menorDistancia(parte, chave);
+
+                        if (resultado.distancia > limite) {
                             return;
                         }
 
                         achouParecido = true;
 
-                        const diferenca = distanciaLevenshtein(parte, chave);
-
                         sinais.push({
                             id: "nome_parecido_com_marca",
                             titulo: "Nome quase igual ao de uma empresa",
                             pontos: 5,
-                            explicacao: "“" + parte + "” é quase igual a “" + chave + "”, o nome do " + marca.nome + ", com " + diferenca + (diferenca === 1 ? " letra" : " letras") + " de diferença. Trocar, tirar ou inverter uma letra é um truque comum pra passar despercebido. O endereço oficial termina em " + marca.oficiais[0] + "."
+                            explicacao: "“" + parte + "” é quase igual a “" + chave + "”, o nome do " + marca.nome + ", com " + resultado.distancia + (resultado.distancia === 1 ? " letra" : " letras") + " de diferença. Trocar, tirar ou inverter uma letra é um truque comum pra passar despercebido. O endereço oficial termina em " + marca.oficiais[0] + "."
                         });
                     });
                 });
