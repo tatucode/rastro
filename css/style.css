@@ -734,3 +734,94 @@ input[type="checkbox"] {
     .historia-titulo,
     .historia-previa { transition: none; }
 }
+
+
+.modal-confirmacao {
+    width: min(460px, calc(100% - 32px));
+    max-width: 460px;
+    padding: 0;
+    margin: auto;
+    border: 1px solid #9cff00;
+    border-radius: 14px;
+    background: #0b120d;
+    color: #e8e8e8;
+    box-sizing: border-box;
+}
+
+.modal-confirmacao::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+.modal-conteudo {
+    position: relative;
+    padding: 28px;
+}
+
+.modal-fechar {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    color: #bdbdbd;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-fechar:hover {
+    color: #9cff00;
+}
+
+.modal-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 16px;
+    border: 1px solid #9cff00;
+    border-radius: 50%;
+    color: #9cff00;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.modal-conteudo h2 {
+    margin: 0 0 12px;
+    color: #9cff00;
+}
+
+.modal-conteudo p {
+    line-height: 1.6;
+}
+
+.modal-acoes {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.modal-confirmacao button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .modal-conteudo {
+        padding: 24px 20px;
+    }
+
+    .modal-acoes {
+        flex-direction: column-reverse;
+    }
+
+    .modal-acoes button {
+        width: 100%;
+    }
+}

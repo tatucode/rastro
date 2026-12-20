@@ -1,3 +1,4 @@
+
 (function () {
     "use strict";
 
@@ -59,7 +60,12 @@
             id: "registrato", bloco: "hoje", para: ["dinheiro"],
             titulo: "Confira seus registros financeiros no Banco Central",
             texto: "Pelo sistema Registrato, pra ver se tem alguma coisa em seu nome que você não reconhece.",
-            links: [{ texto: "Abrir o Registrato", url: "https://registrato.bcb.gov.br/" }]
+            links: [
+                {
+                    texto: "Abrir o Registrato",
+                    url: "https://registrato.bcb.gov.br/"
+                }
+            ]
         },
         {
             id: "avisar-banco-dados", bloco: "depois", para: ["dados"],
@@ -73,78 +79,116 @@
         },
         {
             id: "denunciar-perfil", bloco: "depois", para: [],
-            titulo: "Denuncie o perfil ou o número",
-            texto: "No WhatsApp, no Instagram ou onde o golpista falou com você, use a opção de denunciar. Isso ajuda a derrubar a conta antes que ele ache outra vítima."
+            titulo: "Denuncie o perfil ou número",
+            texto: "Use a opção de denúncia da plataforma em que ocorreu a abordagem. Informe o motivo e, quando possível, preserve as evidências. A plataforma analisará o relato conforme suas próprias regras."
         }
     ];
 
-    var estado = { situacoes: {}, feitos: {} };
+    var estado = {
+        situacoes: {},
+        feitos: {}
+    };
 
     function lerSalvo() {
         try {
             var salvo = JSON.parse(localStorage.getItem(CHAVE));
+
             if (salvo && typeof salvo === "object") {
-                if (salvo.situacoes && typeof salvo.situacoes === "object") estado.situacoes = salvo.situacoes;
-                if (salvo.feitos && typeof salvo.feitos === "object") estado.feitos = salvo.feitos;
+                if (salvo.situacoes && typeof salvo.situacoes === "object") {
+                    estado.situacoes = salvo.situacoes;
+                }
+
+                if (salvo.feitos && typeof salvo.feitos === "object") {
+                    estado.feitos = salvo.feitos;
+                }
             }
         } catch (e) {}
     }
 
     function guardar() {
-        try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) {}
+        try {
+            localStorage.setItem(CHAVE, JSON.stringify(estado));
+        } catch (e) {}
     }
 
     function criar(tag, classe, texto) {
-        var e = document.createElement(tag);
-        if (classe) e.className = classe;
-        if (texto !== undefined) e.textContent = texto;
-        return e;
+        var elemento = document.createElement(tag);
+
+        if (classe) elemento.className = classe;
+        if (texto !== undefined) elemento.textContent = texto;
+
+        return elemento;
     }
 
     function esvaziar(no) {
-        while (no.firstChild) no.removeChild(no.firstChild);
+        while (no.firstChild) {
+            no.removeChild(no.firstChild);
+        }
     }
 
     function aparece(passo) {
         if (passo.para.length === 0) return true;
-        return passo.para.some(function (s) { return estado.situacoes[s]; });
+
+        return passo.para.some(function (situacao) {
+            return estado.situacoes[situacao];
+        });
     }
 
     function algumaSituacao() {
-        return Object.keys(estado.situacoes).some(function (k) { return estado.situacoes[k]; });
+        return Object.keys(estado.situacoes).some(function (chave) {
+            return estado.situacoes[chave];
+        });
     }
 
     function desenharPasso(passo) {
         var marcado = !!estado.feitos[passo.id];
-        var item = criar("li", "passo" + (marcado ? " passo-feito" : ""));
+
+        var item = criar(
+            "li",
+            "passo" + (marcado ? " passo-feito" : "")
+        );
 
         var caixa = document.createElement("input");
         caixa.type = "checkbox";
         caixa.id = "passo-" + passo.id;
         caixa.checked = marcado;
+
         caixa.addEventListener("change", function () {
             estado.feitos[passo.id] = caixa.checked;
-            item.className = "passo" + (caixa.checked ? " passo-feito" : "");
+
+            item.className = "passo" +
+                (caixa.checked ? " passo-feito" : "");
+
             guardar();
         });
 
         var rotulo = document.createElement("label");
         rotulo.setAttribute("for", caixa.id);
-        rotulo.appendChild(criar("span", "passo-titulo", passo.titulo));
-        rotulo.appendChild(criar("span", "passo-texto", passo.texto));
+
+        rotulo.appendChild(
+            criar("span", "passo-titulo", passo.titulo)
+        );
+
+        rotulo.appendChild(
+            criar("span", "passo-texto", passo.texto)
+        );
 
         item.appendChild(caixa);
         item.appendChild(rotulo);
 
         if (passo.links) {
             var links = criar("p", "passo-links");
-            passo.links.forEach(function (l) {
-                var a = criar("a", "", l.texto);
-                a.href = l.url;
+
+            passo.links.forEach(function (link) {
+                var a = criar("a", "", link.texto);
+
+                a.href = link.url;
                 a.target = "_blank";
                 a.rel = "noopener noreferrer";
+
                 links.appendChild(a);
             });
+
             item.appendChild(links);
         }
 
@@ -153,25 +197,64 @@
 
     function desenhar() {
         var area = document.getElementById("passos");
+
+        if (!area) return;
+
         esvaziar(area);
 
         if (!algumaSituacao()) {
-            area.appendChild(criar("p", "dica", "Marque acima o que aconteceu pra ver os passos certos pro seu caso. Enquanto isso, estes servem pra qualquer golpe."));
+            area.appendChild(
+                criar(
+                    "p",
+                    "dica",
+                    "Marque acima o que aconteceu pra ver os passos certos pro seu caso. Enquanto isso, estes servem pra qualquer golpe."
+                )
+            );
         }
 
         BLOCOS.forEach(function (bloco) {
-            var passos = PASSOS.filter(function (p) { return p.bloco === bloco.id && aparece(p); });
+            var passos = PASSOS.filter(function (passo) {
+                return passo.bloco === bloco.id && aparece(passo);
+            });
+
             if (!passos.length) return;
 
             var secao = criar("section", "bloco-passos");
-            secao.appendChild(criar("h2", "bloco-titulo", bloco.titulo));
+
+            secao.appendChild(
+                criar("h2", "bloco-titulo", bloco.titulo)
+            );
 
             var lista = criar("ul", "lista-passos");
-            passos.forEach(function (p) { lista.appendChild(desenharPasso(p)); });
-            secao.appendChild(lista);
 
+            passos.forEach(function (passo) {
+                lista.appendChild(desenharPasso(passo));
+            });
+
+            secao.appendChild(lista);
             area.appendChild(secao);
         });
+    }
+
+    function reiniciarChecklist() {
+        estado = {
+            situacoes: {},
+            feitos: {}
+        };
+
+        try {
+            localStorage.removeItem(CHAVE);
+        } catch (e) {}
+
+        ["dinheiro", "dados", "link"].forEach(function (nome) {
+            var caixa = document.getElementById("situacao-" + nome);
+
+            if (caixa) {
+                caixa.checked = false;
+            }
+        });
+
+        desenhar();
     }
 
     function iniciar() {
@@ -179,16 +262,57 @@
 
         ["dinheiro", "dados", "link"].forEach(function (nome) {
             var caixa = document.getElementById("situacao-" + nome);
+
+            if (!caixa) return;
+
             caixa.checked = !!estado.situacoes[nome];
+
             caixa.addEventListener("change", function () {
                 estado.situacoes[nome] = caixa.checked;
+
                 guardar();
                 desenhar();
             });
         });
 
+        var botaoReiniciar = document.getElementById("reiniciar-checklist");
+        var modal = document.getElementById("modal-reiniciar");
+        var cancelar = document.getElementById("cancelar-reinicio");
+        var confirmar = document.getElementById("confirmar-reinicio");
+        var fechar = document.getElementById("fechar-modal");
+
+        if (
+            botaoReiniciar &&
+            modal &&
+            cancelar &&
+            confirmar &&
+            fechar
+        ) {
+            botaoReiniciar.addEventListener("click", function () {
+                modal.showModal();
+            });
+
+            cancelar.addEventListener("click", function () {
+                modal.close();
+                botaoReiniciar.focus();
+            });
+
+            fechar.addEventListener("click", function () {
+                modal.close();
+                botaoReiniciar.focus();
+            });
+
+            confirmar.addEventListener("click", function () {
+                reiniciarChecklist();
+
+                modal.close();
+                botaoReiniciar.focus();
+            });
+        }
+
         desenhar();
     }
 
     iniciar();
+
 })();

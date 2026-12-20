@@ -57,22 +57,83 @@
 
         <div id="passos"></div>
 
-        <section id="onde-procurar">
-            <h2>Onde procurar ajuda</h2>
-            <ul class="lista-simples">
-                <li><strong>Seu banco:</strong> sempre pelo número do app ou do cartão, nunca por um número que veio numa mensagem.</li>
-                <li><strong>Boletim de ocorrência:</strong> pesquise &ldquo;delegacia virtual&rdquo; com o nome do seu estado, ou vá a uma delegacia.</li>
-                <li><strong>Registros financeiros:</strong> o <a href="https://registrato.bcb.gov.br/" target="_blank" rel="noopener noreferrer">Registrato</a>, do Banco Central.</li>
-                <li><strong>Guia completo:</strong> o fascículo <a href="https://cartilha.cert.br/fasciculos/#golpes-o-que-fazer" target="_blank" rel="noopener noreferrer">Golpes: Caiu? Veja o que Fazer</a>, do CERT.br.</li>
-            </ul>
-        </section>
+        <button id="reiniciar-checklist" class="botao botao-secundario" type="button">
+        Reiniciar checklist
+        </button>
 
-        <section id="em-breve">
-            <h2>E as autoridades?</h2>
-            <p>O Rastro ainda não encaminha ocorrência pra polícia nem pra nenhum órgão. Por enquanto, o caminho é pelos canais acima. A ideia é, no futuro, criar um canal pra ajudar a levar esses casos até as autoridades, mas isso ainda não existe.</p>
-        </section>
+        <section id="onde-procurar">
+            <h2>Onde procurar ajuda e denunciar</h2>
+            <p>Se você sofreu um golpe, existem canais oficiais que podem receber seu relato ou registrar a ocorrência.</p>
+
+        <ul class="lista-simples">
+            <li>
+                <strong>Polícia Civil:</strong>
+                registre um boletim de ocorrência presencialmente ou consulte a
+                <a href="https://delegaciavirtual.sinesp.gov.br/portal/"
+                target="_blank" rel="noopener noreferrer">Delegacia Virtual</a>.
+                A disponibilidade depende do estado e do tipo de ocorrência.
+            </li>
+            <li>
+                <strong>Polícia Federal:</strong>
+                para crimes que sejam de competência investigativa federal, utilize o
+                <a href="https://www.gov.br/pf/pt-br/canais_atendimento/comunicacao-de-crimes/comunicacao-de-crimes/"
+                target="_blank" rel="noopener noreferrer">Comunica PF</a>.
+            </li>
+            <li>
+                <strong>Plataformas digitais:</strong>
+                denuncie o perfil, número ou conteúdo diretamente no aplicativo ou serviço em que ocorreu a abordagem.
+            </li>
+            <li>
+                <strong>Instituição financeira:</strong>
+                comunique a fraude pelos canais oficiais do banco. Se houve transferência via Pix, solicite a análise da possibilidade de acionar o MED.
+            </li>
+        </ul>
+
+        <p>
+            <strong>Importante:</strong> guarde mensagens, comprovantes, números,
+            links e outros registros. Não publique evidências que contenham dados pessoais.
+        </p>
+    </section>
+
 
         <p class="fonte">Passos baseados no fascículo &ldquo;Golpes: Caiu? Veja o que Fazer&rdquo; (CERT.br/NIC.br, maio de 2026) e nas regras do MED do Banco Central, conferidos em dezembro de 2026. As regras podem mudar, então confirme tudo com o seu banco.</p>
+
+        
+    <dialog id="modal-reiniciar" class="modal-confirmacao"
+            aria-labelledby="titulo-modal"
+            aria-describedby="texto-modal">
+
+        <div class="modal-conteudo">
+
+            <button id="fechar-modal" class="modal-fechar"
+                    type="button" aria-label="Fechar aviso">
+                &times;
+            </button>
+
+            <span class="modal-icone" aria-hidden="true">!</span>
+
+            <h2 id="titulo-modal">Reiniciar checklist?</h2>
+
+            <p id="texto-modal">
+                Todas as situações selecionadas e tarefas marcadas
+                serão apagadas. Essa ação não pode ser desfeita.
+            </p>
+
+            <div class="modal-acoes">
+                <button id="cancelar-reinicio"
+                        class="botao botao-secundario" type="button">
+                    Cancelar
+                </button>
+
+                <button id="confirmar-reinicio"
+                        class="botao" type="button">
+                    Reiniciar
+                </button>
+            </div>
+        </div>
+
+
+    </dialog>
     </main>
 
     <footer>
