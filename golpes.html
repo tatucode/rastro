@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quatro histórias fictícias de golpes digitais comuns, com os sinais de alerta e o que fazer em cada caso.">
+    <title>Golpes | Rastro</title>
+    <script src="js/tema.js"></script>
+    <link rel="icon" type="image/svg+xml" href="img/logo-dark.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="topo">
+        <a class="logo" href="index.html" aria-label="Rastro, página inicial">
+            <img class="logo-escuro" src="img/logo-dark.svg" alt="" height="80">
+            <img class="logo-claro" src="img/logo-light.svg" alt="" height="80">
+        </a>
+
+        <nav aria-label="Navegação principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="analisador.html">Analisar</a></li>
+                <li><a href="denuncia.html">Caí no golpe</a></li>
+                <li><a href="golpes.html" aria-current="page">Golpes</a></li>
+            </ul>
+        </nav>
+
+        <button id="botao-tema" class="botao-tema" type="button" aria-label="Mudar para o tema claro">
+            <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <span id="texto-tema">Escuro</span>
+        </button>
+    </header>
+
+    <main>
+        <h1>Como os golpes funcionam</h1>
+        <p class="intro">Quatro histórias que parecem reais, mas são inventadas. Os nomes, os valores e os endereços não existem. O que existe são os jeitos de enganar, que se repetem. Passe o mouse (ou toque) numa história pra ver uma prévia e clique pra ler inteira.</p>
+
+        <ul class="lista-historias">
+            <li class="historia">
+                <button class="historia-cartao" type="button" data-historia="falso-suporte" aria-haspopup="dialog">
+                    <img src="img/golpe-falso-suporte.svg" alt="" width="640" height="400">
+                    <span class="historia-brilho" aria-hidden="true"></span>
+                    <span class="historia-texto">
+                        <span class="historia-titulo">A ligação do banco que não era do banco</span>
+                        <span class="historia-previa">Uma ligação diz que sua conta foi invadida e pede o código do SMS. Quem pede esse código quer entrar na sua conta.</span>
+                    </span>
+                </button>
+                <template id="conteudo-falso-suporte">
+                    <h2>A ligação do banco que não era do banco</h2>
+                    <p class="etiqueta-ficticia">História fictícia, nomes e valores inventados.</p>
+
+                    <h3>Como aconteceu</h3>
+                    <p>Dona Marta recebe uma ligação no meio da tarde. Uma voz educada diz ser da central de segurança do banco dela e fala o nome completo e o CPF dela, pra provar que é de verdade. Avisa que uma compra de R$ 3.200 foi feita agora há pouco e que, pra cancelar, ela precisa informar o código que vai chegar por SMS.</p>
+                    <p>O código chega. Ela está nervosa, a voz insiste que não dá tempo, e ela lê os números em voz alta. Em poucos minutos o aplicativo do banco abre em outro aparelho, que não é dela.</p>
+
+                    <h3>Sinais de alerta</h3>
+                    <ul>
+                        <li>Quem ligou disse ser do banco e falou de uma compra que ela não fez.</li>
+                        <li>Sabia o nome e o CPF dela. Isso assusta, mas não prova nada: esses dados podem ter vindo de um vazamento.</li>
+                        <li>Pediu o código que chegou por SMS. Banco nenhum pede isso.</li>
+                        <li>Tinha pressa, pra ela não ter tempo de pensar.</li>
+                    </ul>
+
+                    <h3>O que fazer</h3>
+                    <ul>
+                        <li>Desligue sem dar nenhum dado, mesmo que a pessoa insista.</li>
+                        <li>Ligue você mesmo pro número que está no cartão ou no app do banco, e não pro número que ligou pra você.</li>
+                        <li>Nunca fale código, senha ou token pra ninguém, nem pra quem diz ser funcionário do banco.</li>
+                        <li>Se já passou o código, ligue pro banco agora e veja a página <a href="denuncia.html">Caí no golpe</a>.</li>
+                    </ul>
+
+                    <p class="acao-historia"><a class="botao" href="analisador.html#mensagem">Analisar uma mensagem parecida</a></p>
+                </template>
+            </li>
+
+            <li class="historia">
+                <button class="historia-cartao" type="button" data-historia="falso-parente" aria-haspopup="dialog">
+                    <img src="img/golpe-falso-parente.svg" alt="" width="640" height="400">
+                    <span class="historia-brilho" aria-hidden="true"></span>
+                    <span class="historia-texto">
+                        <span class="historia-titulo">&ldquo;Oi, pai, mudei de número&rdquo;</span>
+                        <span class="historia-previa">Número novo, foto do filho e um pedido de Pix urgente. A conversa parece normal até o nome do recebedor aparecer.</span>
+                    </span>
+                </button>
+                <template id="conteudo-falso-parente">
+                    <h2>&ldquo;Oi, pai, mudei de número&rdquo;</h2>
+                    <p class="etiqueta-ficticia">História fictícia, nomes e valores inventados.</p>
+
+                    <h3>Como aconteceu</h3>
+                    <p>Seu João recebe uma mensagem de um número que ele não conhece, com a foto do filho no perfil. &ldquo;Pai, troquei de número, o outro caiu na água. Salva esse aqui.&rdquo; Duas mensagens depois vem o pedido: tem um boleto que vence hoje, o aplicativo do banco do filho está bloqueado, e ele pergunta se o pai consegue fazer um Pix de R$ 1.800, que devolve amanhã.</p>
+                    <p>Seu João quer ajudar. Tenta ligar, e o filho diz que está numa reunião e não pode falar. Manda a chave Pix. Na tela de confirmação, o nome do recebedor é de uma pessoa que Seu João nunca ouviu falar. Com pressa, ele confirma mesmo assim.</p>
+
+                    <h3>Sinais de alerta</h3>
+                    <ul>
+                        <li>Número novo com a foto de alguém conhecido. A foto é fácil de copiar do perfil.</li>
+                        <li>Uma desculpa pra trocar de número.</li>
+                        <li>Pedido de dinheiro com pressa e promessa de devolver.</li>
+                        <li>A pessoa não pode falar por ligação nem mandar áudio.</li>
+                        <li>O Pix era pra uma conta no nome de outra pessoa.</li>
+                    </ul>
+
+                    <h3>O que fazer</h3>
+                    <ul>
+                        <li>Antes de qualquer Pix, ligue pro número antigo ou pra outra pessoa da família pra confirmar.</li>
+                        <li>Peça uma chamada de vídeo. Golpista costuma fugir disso.</li>
+                        <li>Olhe o nome do recebedor na tela de confirmação e desconfie se não bater.</li>
+                        <li>Se já fez o Pix, ligue pro banco na hora e peça o MED. Veja os detalhes na página <a href="denuncia.html">Caí no golpe</a>.</li>
+                    </ul>
+
+                    <p class="acao-historia"><a class="botao" href="analisador.html#mensagem">Analisar uma mensagem parecida</a></p>
+                </template>
+            </li>
+
+            <li class="historia">
+                <button class="historia-cartao" type="button" data-historia="pos-vazamento" aria-haspopup="dialog">
+                    <img src="img/golpe-pos-vazamento.svg" alt="" width="640" height="400">
+                    <span class="historia-brilho" aria-hidden="true"></span>
+                    <span class="historia-texto">
+                        <span class="historia-titulo">O golpista que já sabia seu nome</span>
+                        <span class="historia-previa">A mensagem cita seu nome e seu CPF e cobra uma taxa pra apagar seus dados vazados. Os dados são verdadeiros, a cobrança não.</span>
+                    </span>
+                </button>
+                <template id="conteudo-pos-vazamento">
+                    <h2>O golpista que já sabia seu nome</h2>
+                    <p class="etiqueta-ficticia">História fictícia, nomes e valores inventados.</p>
+
+                    <h3>Como aconteceu</h3>
+                    <p>Depois de uma notícia sobre um vazamento de dados, Rafael recebe um SMS e, em seguida, um e-mail com o nome completo dele e o começo do CPF. A mensagem diz que os dados dele estão à venda e que, pra tirar o CPF da lista dos criminosos, ele precisa pagar uma taxa de R$ 49 por Pix em até duas horas, num link que vem junto.</p>
+                    <p>Os dados estão certos, e isso convence. Rafael paga. No dia seguinte chega outra mensagem dizendo que a remoção falhou e que falta uma &ldquo;taxa de confirmação&rdquo;.</p>
+
+                    <h3>Sinais de alerta</h3>
+                    <ul>
+                        <li>Cita dados verdadeiros. Isso é a isca, não a prova de que a mensagem é séria.</li>
+                        <li>Cobra uma taxa pra &ldquo;apagar&rdquo; os dados.</li>
+                        <li>Dá só duas horas pra pagar.</li>
+                        <li>Manda um link em vez de indicar um canal oficial.</li>
+                        <li>Não diz direito quem é a empresa.</li>
+                    </ul>
+
+                    <h3>O que fazer</h3>
+                    <ul>
+                        <li>Desconfie de qualquer cobrança pra apagar dados vazados e não clique no link.</li>
+                        <li>Troque as senhas importantes e ative a verificação em duas etapas, por precaução.</li>
+                        <li>Fique atento: depois de um vazamento, é esperado que as tentativas de golpe aumentem, e muitas usam dados verdadeiros pra parecer de confiança.</li>
+                        <li>Se já pagou, ligue pro banco e veja a página <a href="denuncia.html">Caí no golpe</a>.</li>
+                    </ul>
+
+                    <p class="acao-historia"><a class="botao" href="analisador.html#mensagem">Analisar uma mensagem parecida</a></p>
+                </template>
+            </li>
+
+            <li class="historia">
+                <button class="historia-cartao" type="button" data-historia="encomenda-retida" aria-haspopup="dialog">
+                    <img src="img/golpe-link-encomenda.svg" alt="" width="640" height="400">
+                    <span class="historia-brilho" aria-hidden="true"></span>
+                    <span class="historia-texto">
+                        <span class="historia-titulo">A encomenda que ficou retida</span>
+                        <span class="historia-previa">Uma taxa pequena pra liberar a compra. O link parece do site de entregas, mas o endereço é outro.</span>
+                    </span>
+                </button>
+                <template id="conteudo-encomenda-retida">
+                    <h2>A encomenda que ficou retida</h2>
+                    <p class="etiqueta-ficticia">História fictícia, nomes, valores e endereço inventados.</p>
+
+                    <h3>Como aconteceu</h3>
+                    <p>Ana está esperando uma compra que fez pela internet. Chega um SMS: &ldquo;Sua encomenda está retida. Pague a taxa de R$ 12,90 em até 3 dias ou ela será devolvida&rdquo;, com um link. Ela clica. A página tem o logo de uma transportadora, as cores certas e pede o número do cartão pra pagar a taxa.</p>
+                    <p>O endereço do site era algo como entrega-segura-taxa.example, e não o da transportadora. Ana só percebeu depois, quando apareceram no cartão compras que ela não fez.</p>
+
+                    <h3>Sinais de alerta</h3>
+                    <ul>
+                        <li>Taxa pequena pra liberar uma encomenda, num SMS que ela não esperava.</li>
+                        <li>Prazo curto, com a ameaça de devolver a compra.</li>
+                        <li>O link tinha palavras como &ldquo;entrega&rdquo; e &ldquo;taxa&rdquo;, mas não era o endereço da empresa.</li>
+                        <li>A página pediu os dados do cartão.</li>
+                    </ul>
+
+                    <h3>O que fazer</h3>
+                    <ul>
+                        <li>Não clique no link do SMS. Abra o site ou o app da transportadora digitando o endereço, ou use o código de rastreio nos canais oficiais.</li>
+                        <li>Cole o link na análise de link do Rastro antes de clicar.</li>
+                        <li>Se já digitou o cartão, ligue pro banco, bloqueie o cartão e conteste as compras. Veja a página <a href="denuncia.html">Caí no golpe</a>.</li>
+                    </ul>
+
+                    <p class="acao-historia"><a class="botao" href="analisador.html#link">Analisar um link parecido</a></p>
+                </template>
+            </li>
+        </ul>
+
+        <p class="fecho-historias">Já caiu num golpe? <a href="denuncia.html">Veja o que fazer agora</a>.</p>
+    </main>
+
+    <dialog id="historia-aberta" class="historia-dialogo">
+        <div class="historia-miolo">
+            <button id="fechar-historia" class="fechar-historia" type="button" aria-label="Fechar história">Fechar</button>
+            <div id="historia-conteudo"></div>
+        </div>
+    </dialog>
+
+    <footer>
+        <p>&copy; 2026 Rastro. Projeto do Hackathon de Natal Papo de Dev RJ 2026. Exemplos fictícios. Não substitui orientação profissional.</p>
+    </footer>
+
+    <script src="js/golpes.js"></script>
+</body>
+</html>
