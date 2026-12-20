@@ -10,8 +10,8 @@ const SINAIS_MENSAGEM = [
     explicacao:
     "Banco ou empresa de verdade nunca pede senha, token, CVV nem o código que chegou por SMS. Quem pede está tentando entrar na sua conta.",
     padroes: [
-    /(codigo|senha|token|cvv|cvc|pin|chave de seguranca).{0,40}(envie|enviar|informe|informar|passe|passar|mande|mandar|digite|fale|falar|confirme|confirmar|repasse)/,
-    /(envie|enviar|informe|informar|passe|passar|mande|mandar|digite|fale|falar|confirme|confirmar|repasse).{0,40}(codigo|senha|token|cvv|cvc|pin)/,
+    /(codigo|senha|token|cvv|cvc|pin|chave de seguranca)[^.!?;\n]{0,40}(envie|enviar|informe|informar|passe|passar|mande|mandar|digite|fale|falar|confirme|confirmar|repasse)/,
+    /(envie|enviar|informe|informar|passe|passar|mande|mandar|digite|fale|falar|confirme|confirmar|repasse)[^.!?;\n]{0,40}(codigo|senha|token|cvv|cvc|pin)/,
     ],
 },
 {
