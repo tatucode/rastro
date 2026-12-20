@@ -159,37 +159,46 @@ function normalizarTexto(texto) {
 
 function ocorrenciaNegada(texto, inicio, trecho) {
     const antes = texto.slice(0, inicio);
+    const contexto = antes.slice(-100);
 
-    const inicioFrase = Math.max(
-        antes.lastIndexOf("."),
-        antes.lastIndexOf("!"),
-        antes.lastIndexOf("?"),
-        antes.lastIndexOf(";"),
-        antes.lastIndexOf("\n")
-    );
+    const separadores = [
+        contexto.lastIndexOf("."),
+        contexto.lastIndexOf("!"),
+        contexto.lastIndexOf("?"),
+        contexto.lastIndexOf(";"),
+        contexto.lastIndexOf(","),
+        contexto.lastIndexOf(" mas "),
+        contexto.lastIndexOf(" porem "),
+        contexto.lastIndexOf(" contudo "),
+        contexto.lastIndexOf(" entretanto "),
+        contexto.lastIndexOf(" apenas "),
+        contexto.lastIndexOf(" somente "),
+        contexto.lastIndexOf(" so ")
+    ];
 
-    const contextoAnterior = antes.slice(inicioFrase + 1).trim();
+    const inicioContexto = Math.max(...separadores);
+    const contextoLocal = contexto.slice(inicioContexto + 1).trim();
 
-    const termosDeNegacao = /\b(nao|nunca|jamais)\b/;
-
-    const negacaoAntesDaAcao =
+    const negacaoDireta =
         /\b(nao|nunca|jamais)\b(?:\s+(?:por favor|me|nos|lhe|te)\b)*\s*$/i
-        .test(contextoAnterior);
+        .test(contextoLocal);
 
-    const negacaoDentroDoTrecho =
+    const acaoNegadaAntes =
+        /\b(nao|nunca|jamais)\b.{0,35}\b(envie|enviar|informe|informar|passe|passar|mande|mandar|digite|fale|falar|confirme|confirmar|repasse|faca|fazer|faz|realize|pague|pagar|deposite|depositar)\b/i
+        .test(contextoLocal);
+
+    const acaoNegadaNoTrecho =
         /\b(nao|nunca|jamais)\s+(?:por favor\s+)?(?:envie|enviar|informe|informar|passe|passar|mande|mandar|digite|fale|falar|confirme|confirmar|repasse|faca|fazer|faz|realize|pague|pagar|deposite|depositar)\b/i
         .test(trecho);
 
-    if (negacaoAntesDaAcao || negacaoDentroDoTrecho) {
-        return true;
-    }
-
     const negacaoDeNecessidade =
-        termosDeNegacao.test(contextoAnterior) &&
-        /\b(precisa|precisam|necessario|necessaria|deve|deveria)\b/i
-        .test(contextoAnterior);
+        /\b(nao|nunca|jamais)\s+(?:precisa|precisam|e necessario|eh necessario|deve|deveria)\b.{0,35}\b(envie|enviar|informe|informar|passe|passar|mande|mandar|digite|fale|falar|confirme|confirmar|repasse|faca|fazer|faz|realize|pague|pagar|deposite|depositar)\b/i
+        .test(contextoLocal);
 
-    return negacaoDeNecessidade;
+    return negacaoDireta ||
+        acaoNegadaAntes ||
+        acaoNegadaNoTrecho ||
+        negacaoDeNecessidade;
 }
 
 function padraoTemCorrespondenciaNaoNegada(texto, padrao) {
