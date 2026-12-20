@@ -114,17 +114,6 @@
         return Object.keys(estado.situacoes).some(function (k) { return estado.situacoes[k]; });
     }
 
-    function atualizarProgresso() {
-        var visiveis = PASSOS.filter(aparece);
-        var feitos = visiveis.filter(function (p) { return estado.feitos[p.id]; }).length;
-        var alvo = document.getElementById("progresso");
-        if (feitos === visiveis.length) {
-            alvo.textContent = "Todos os passos marcados. Se aparecer algo novo, volte aqui.";
-        } else {
-            alvo.textContent = feitos + " de " + visiveis.length + " passos marcados.";
-        }
-    }
-
     function desenharPasso(passo) {
         var marcado = !!estado.feitos[passo.id];
         var item = criar("li", "passo" + (marcado ? " passo-feito" : ""));
@@ -137,7 +126,6 @@
             estado.feitos[passo.id] = caixa.checked;
             item.className = "passo" + (caixa.checked ? " passo-feito" : "");
             guardar();
-            atualizarProgresso();
         });
 
         var rotulo = document.createElement("label");
@@ -184,8 +172,6 @@
 
             area.appendChild(secao);
         });
-
-        atualizarProgresso();
     }
 
     function iniciar() {
@@ -199,15 +185,6 @@
                 guardar();
                 desenhar();
             });
-        });
-
-        document.getElementById("recomecar").addEventListener("click", function () {
-            estado = { situacoes: {}, feitos: {} };
-            guardar();
-            ["dinheiro", "dados", "link"].forEach(function (nome) {
-                document.getElementById("situacao-" + nome).checked = false;
-            });
-            desenhar();
         });
 
         desenhar();
