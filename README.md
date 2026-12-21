@@ -68,7 +68,7 @@ A aplicação pode ser acessada diretamente pelo navegador, tanto em computadore
 
 **Identificação da versão:** v1.0-entrega
 
-**Link do commit:** Será preenchido após o commit final.
+**Link do commit:** https://github.com/tatucode/rastro/commit/2269bcf68fa2c7f2a9bf494f63f24ae1cdee0a73
 
 A versão identificada acima corresponde ao código-fonte e aos materiais apresentados nesta submissão. A aplicação publicada e os documentos devem corresponder à mesma versão entregue.
 
