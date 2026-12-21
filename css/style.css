@@ -825,3 +825,21 @@ input[type="checkbox"] {
         width: 100%;
     }
 }
+
+.resultado-aviso-dominio {
+    margin-bottom: 18px;
+}
+
+.resultado-aviso-titulo {
+    display: block;
+    color: #f0a52b;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.resultado-aviso-texto {
+    color: #b8b8b8;
+    margin: 0;
+    line-height: 1.6;
+}
