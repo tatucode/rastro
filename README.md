@@ -14,6 +14,29 @@
 
 ---
 
+## Sumário
+
+- [Sobre o projeto](#sobre-o-projeto)
+- [Acesso à entrega](#acesso-à-entrega)
+- [Versão entregue](#versão-entregue)
+- [Funcionalidades e resultados](#funcionalidades-e-resultados)
+  - [1. Analisador de mensagens](#1-analisador-de-mensagens)
+  - [2. Analisador de links](#2-analisador-de-links)
+  - [3. Biblioteca educativa de golpes](#3-biblioteca-educativa-de-golpes)
+  - [4. Caí no golpe](#4-caí-no-golpe)
+  - [5. Experiência de utilização](#5-experiência-de-utilização)
+- [Tecnologias utilizadas](#tecnologias-utilizadas)
+- [Como executar e testar](#como-executar-e-testar)
+- [Percurso para avaliação](#percurso-para-avaliação)
+- [Configuração e variáveis de ambiente](#configuração-e-variáveis-de-ambiente)
+- [Organização do projeto](#organização-do-projeto)
+- [Documentação complementar](#documentação-complementar)
+- [Limitações e próximos passos](#limitações-e-próximos-passos)
+- [Desenvolvimento e uso de inteligência artificial](#desenvolvimento-e-uso-de-inteligência-artificial)
+- [Licença](#licença)
+
+---
+
 ## Sobre o projeto
 
 O Rastro é uma aplicação web gratuita desenvolvida para auxiliar pessoas na identificação de possíveis golpes digitais e na compreensão dos riscos presentes em mensagens e endereços eletrônicos.
@@ -43,9 +66,9 @@ A aplicação pode ser acessada diretamente pelo navegador, tanto em computadore
 
 ## Versão entregue
 
-**Identificação da versão:** Em aberto
+**Identificação da versão:** v1.0-entrega
 
-**Link do commit:** Em aberto
+**Link do commit:** Será preenchido após o commit final.
 
 A versão identificada acima corresponde ao código-fonte e aos materiais apresentados nesta submissão. A aplicação publicada e os documentos devem corresponder à mesma versão entregue.
 
@@ -65,7 +88,7 @@ Entre os indicadores analisados estão:
 - Tentativas de obter informações pessoais.
 - Mensagens que simulam instituições e centrais de atendimento.
 
-O resultado apresenta uma classificação de risco acompanhada de explicações sobre os sinais identificados.
+O resultado apresenta uma classificação de risco acompanhada de explicações sobre os sinais identificados, permitindo que o usuário compreenda quais características motivaram a avaliação.
 
 ### 2. Analisador de links
 
@@ -74,13 +97,15 @@ Examina endereços eletrônicos em busca de características que possam indicar 
 Entre as verificações realizadas estão:
 
 - Domínios semelhantes aos de marcas conhecidas.
-- Possíveis erros de digitação.
+- Possíveis erros de digitação e variações na escrita de domínios.
 - Caracteres Unicode que podem imitar letras convencionais.
 - Encurtadores de links.
 - Subdomínios e estruturas suspeitas.
 - Palavras e padrões associados a páginas fraudulentas.
 
 A comparação de domínios utiliza técnicas como a distância de Levenshtein e verificações de transposição de caracteres. A análise também utiliza a biblioteca `tldts` para interpretar a estrutura dos domínios com base na Public Suffix List.
+
+O objetivo é identificar características que merecem atenção, especialmente em endereços que tentam reproduzir a identidade de serviços e instituições legítimas.
 
 ### 3. Biblioteca educativa de golpes
 
@@ -108,6 +133,8 @@ Disponibiliza um checklist interativo organizado em três momentos:
 A página também reúne links para canais externos de ajuda e denúncia, incluindo serviços de instituições financeiras, autoridades e plataformas digitais.
 
 O checklist utiliza armazenamento local no navegador para preservar o progresso das marcações e oferece a opção de reiniciar o preenchimento.
+
+O Rastro fornece orientações e direciona o usuário a canais externos, mas não realiza denúncias, registros de ocorrência ou comunicações em nome da vítima.
 
 ### 5. Experiência de utilização
 
@@ -289,15 +316,19 @@ O documento também apresenta a bibliografia utilizada para fundamentar as infor
 
 O Rastro utiliza regras próprias de análise para identificar possíveis sinais de golpes digitais em mensagens e endereços eletrônicos. Sua capacidade de reconhecimento depende das características analisadas e dos critérios implementados.
 
-Atualmente:
+O analisador de mensagens utiliza padrões e regras internas para identificar características frequentemente associadas a abordagens fraudulentas. Por isso, mensagens que utilizem estratégias diferentes das previstas podem não ser identificadas, enquanto comunicações legítimas podem apresentar sinais considerados suspeitos.
 
-- O analisador de links utiliza uma lista interna de 21 marcas.
-- Não realiza consultas em tempo real a bases externas de reputação ou inteligência de ameaças.
-- Determinados domínios fraudulentos podem não apresentar sinais suficientes para serem identificados.
-- Conteúdos legítimos podem eventualmente apresentar características consideradas suspeitas.
+No caso dos links, o analisador utiliza uma lista interna e curada de marcas e domínios oficiais conhecidos para identificar possíveis tentativas de imitação. Essa lista pode ser ampliada conforme a evolução do projeto.
+
+A identificação é baseada em regras heurísticas, análise de similaridade entre nomes de domínio e reconhecimento de domínios cadastrados. Por isso, o mecanismo pode não identificar marcas ainda não incluídas na base, além de apresentar falsos positivos ou negativos.
+
+O reconhecimento de um domínio oficial na base não garante que todo o conteúdo hospedado nele seja seguro. O analisador não utiliza inteligência de ameaças em tempo real nem consulta serviços externos de reputação de URLs.
+
+Outras limitações da aplicação incluem:
+
 - Os canais de ajuda e denúncia são serviços externos, sujeitos aos procedimentos das respectivas instituições.
-
-Uma classificação de baixo risco não garante que uma mensagem ou um link seja seguro.
+- O Rastro não realiza denúncias ou registros de ocorrência diretamente.
+- Uma classificação de baixo risco não garante que uma mensagem ou um link seja seguro.
 
 O Rastro deve ser utilizado como ferramenta de apoio à análise e à tomada de decisões, não como substituto de soluções profissionais de segurança, instituições financeiras ou autoridades.
 
@@ -329,12 +360,6 @@ O Rastro é distribuído sob a licença MIT.
 Consulte o arquivo [LICENSE](LICENSE) para conhecer os termos de utilização, modificação e distribuição do projeto.
 
 A biblioteca de terceiros utilizada pelo projeto possui seus respectivos avisos de licença em [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).
-
-## Acesso ao projeto
-
-- **Aplicação publicada na HostGator:** https://tatucode.com.br
-- **Repositório GitHub:** https://github.com/tatucode/rastro
-- **Documentação complementar:** [docs/perguntas-projeto.md](docs/perguntas-projeto.md)
 
 ---
 

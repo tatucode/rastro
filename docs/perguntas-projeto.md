@@ -82,7 +82,7 @@ Para comparar nomes de domínio, o analisador utiliza a distância de Levenshtei
 
 A aplicação utiliza a biblioteca `tldts`, incluída localmente em `js/vendor/tldts.umd.min.js`, para interpretar a estrutura dos domínios com base na Public Suffix List.
 
-O analisador também utiliza uma lista interna de 21 marcas para auxiliar na identificação de possíveis imitações.
+O analisador também utiliza uma lista interna e curada de marcas e domínios oficiais conhecidos para auxiliar na identificação de possíveis imitações. Essa lista pode ser ampliada conforme a evolução do projeto.
 
 A classificação apresentada é baseada nos critérios implementados e não representa confirmação definitiva de que um endereço eletrônico seja fraudulento ou legítimo.
 
@@ -143,11 +143,15 @@ O projeto possui testes automatizados para verificar o comportamento dos analisa
 
 O percurso principal da aplicação foi verificado na versão publicada, incluindo navegação, utilização das funcionalidades e interação com o checklist em computadores e dispositivos móveis.
 
-A execução dos testes automatizados pode ser reproduzida com:
+Para executar a suíte de testes automatizados, é necessário ter o **Node.js 18 ou superior**, devido ao uso do executor de testes nativo `node:test`.
+
+Com a versão compatível instalada, execute na raiz do projeto:
 
 ```bash
 node --test tests/*.test.cjs
 ```
+
+**Observação:** essa exigência se aplica à execução dos testes automatizados. A aplicação web pode ser utilizada diretamente no navegador, sem a necessidade de instalar o Node.js.
 
 ### 3.7. Origem dos dados e limitações
 
@@ -155,7 +159,11 @@ O Rastro não utiliza bases externas de inteligência contra ameaças, serviços
 
 As análises são realizadas por meio de regras próprias, expressões regulares e comparações de caracteres implementadas em JavaScript.
 
-O analisador de links utiliza uma lista interna de 21 marcas para identificar possíveis semelhanças entre nomes de domínio. Essa lista é limitada e não contempla todas as marcas ou instituições existentes.
+O analisador de links utiliza uma lista interna e curada de marcas e domínios oficiais conhecidos para identificar possíveis tentativas de imitação. Essa lista pode ser ampliada conforme a evolução do projeto.
+
+A identificação é baseada em regras heurísticas, análise de similaridade entre nomes de domínio e reconhecimento de domínios cadastrados. Por isso, o mecanismo pode não identificar marcas ainda não incluídas na base, além de apresentar falsos positivos ou negativos.
+
+O reconhecimento de um domínio oficial na base não garante que todo o conteúdo hospedado nele seja seguro. O analisador não utiliza inteligência de ameaças em tempo real nem consulta serviços externos de reputação de URLs.
 
 Os exemplos utilizados na aplicação são fictícios. Os domínios com terminação `.example`, assim como os nomes e valores apresentados nas histórias, são destinados à demonstração e não representam ocorrências reais.
 
@@ -184,21 +192,33 @@ Essas possibilidades representam melhorias futuras e não funcionalidades atualm
 
 ## 4. Faça o pitch do seu projeto
 
-**Um clique pode ser suficiente para iniciar um golpe. Saber identificar o risco e como agir pode fazer toda a diferença.**
+**Um golpe digital pode começar com uma mensagem, terminar em um prejuízo financeiro e deixar uma vítima sem saber a quem recorrer. A fraude acontece na tela, mas suas consequências chegam à vida real.**
 
-O Rastro nasceu para enfrentar um problema cada vez mais presente na vida dos brasileiros: a dificuldade de reconhecer fraudes digitais e encontrar orientação confiável diante delas.
+A expansão das atividades digitais também ampliou os desafios da Segurança Pública. Fraudes eletrônicas, falsas centrais de atendimento, páginas fraudulentas, roubo de informações pessoais e golpes que exploram a confiança das pessoas fazem parte de uma realidade que afeta cidadãos, famílias e instituições.
 
-É uma plataforma web gratuita que reúne três frentes em uma única experiência: **análise, educação e orientação.**
+Além do prejuízo financeiro, essas práticas podem comprometer dados pessoais, provocar danos emocionais e dificultar a recuperação das vítimas. Muitas pessoas não conseguem identificar uma tentativa de fraude antes de serem enganadas e, depois do ocorrido, encontram dificuldades para saber quais medidas tomar ou onde procurar ajuda.
 
-Com o Rastro, o usuário pode analisar mensagens e links suspeitos, entender como diferentes golpes funcionam por meio de exemplos educativos e acessar um checklist de orientações para situações em que já tenha sido vítima.
+Foi diante desse cenário que nasceu o **Rastro**.
 
-A plataforma também reúne caminhos para buscar ajuda e denunciar fraudes em canais externos, aproximando o usuário de instituições, autoridades e serviços que podem receber seu relato.
+Uma plataforma web gratuita que utiliza conhecimentos de segurança da informação para contribuir com a prevenção de golpes digitais, a conscientização da população e a orientação de pessoas expostas a fraudes.
 
-Seu diferencial está em conectar o momento anterior ao golpe, quando é necessário reconhecer uma ameaça, ao momento posterior, quando a vítima precisa entender o que fazer e onde procurar ajuda.
+O Rastro atua em três frentes complementares:
 
-O Rastro transforma conhecimento de segurança da informação em uma experiência acessível, prática e gratuita, colocando informação e orientação ao alcance de mais pessoas.
+**Análise:** permite examinar mensagens e links suspeitos, identificando características associadas a tentativas de fraude, como imitação de domínios, solicitações de informações sensíveis e abordagens que utilizam urgência ou pressão psicológica. Dessa forma, auxilia o cidadão a reconhecer sinais de alerta antes de tomar decisões que possam comprometer sua segurança.
 
-**Porque segurança digital não deve ser um conhecimento restrito a quem entende de tecnologia. Deve ser acessível a todos.**
+**Educação:** apresenta situações fictícias inspiradas em modalidades comuns de golpes digitais, demonstrando como criminosos utilizam engenharia social e diferentes estratégias para enganar suas vítimas. O objetivo é ampliar o conhecimento da população e fortalecer a capacidade de prevenção.
+
+**Orientação:** oferece um checklist interativo para pessoas que já foram vítimas, organizando medidas importantes, como proteger contas, preservar evidências, procurar instituições financeiras e identificar canais externos de ajuda e denúncia.
+
+Com essas iniciativas, o Rastro procura contribuir para enfrentar três problemas importantes: a dificuldade de reconhecer fraudes antes que aconteçam, a falta de informação sobre como se proteger e a desorientação enfrentada por muitas vítimas após um golpe.
+
+Seu diferencial está em conectar prevenção, educação e orientação em um único ambiente. Em vez de atuar somente quando uma ameaça é identificada, o projeto considera diferentes momentos da experiência do cidadão: antes de cair em um golpe, ao se deparar com uma situação suspeita e depois de sofrer uma fraude.
+
+O Rastro não substitui o trabalho das autoridades, não realiza investigações e não registra denúncias diretamente. Sua contribuição está em fortalecer a prevenção, facilitar o acesso à informação e orientar o cidadão a procurar os canais adequados quando necessário.
+
+**Segurança Pública também se constrói com prevenção, informação e cidadãos mais preparados para reconhecer ameaças.**
+
+**Rastro. Segurança digital começa com informação.**
 
 ### Demonstração visual do projeto
 
@@ -209,6 +229,8 @@ As capturas de tela abaixo complementam o pitch e apresentam as principais área
 Apresentação do projeto e acesso às principais funcionalidades.
 
 ![Página inicial do Rastro](imagens/rastro-inicio.png)
+![Página inicial do Rastro](imagens/rastro-inicio-2.png)
+
 
 #### Analisador de mensagens
 
