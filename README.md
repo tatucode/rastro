@@ -1,63 +1,57 @@
-
 # Rastro
 
-### Ferramenta de rastreamento e prevenção de golpes digitais.
+> **Ferramenta de rastreamento e prevenção de golpes digitais.**
+>
+> Identifique sinais suspeitos. Compreenda os riscos. Saiba como agir.
 
-**Identifique sinais suspeitos. Compreenda os riscos. Saiba como agir.**
-
-O **Rastro** é uma aplicação web gratuita desenvolvida para auxiliar pessoas na identificação de possíveis golpes digitais e na compreensão dos riscos presentes em mensagens e endereços eletrônicos.
-
-A plataforma reúne três frentes principais: **análise, educação e orientação**. Permite investigar mensagens e links suspeitos, conhecer diferentes modalidades de fraude e encontrar orientações práticas para quem já foi vítima.
-
-<p align="center">
-  <a href="https://tatucode.com.br">
-    <strong>ACESSAR O RASTRO →</strong>
-  </a>
-</p>
-
----
-
-## Sumário
-
-- [Sobre o projeto](#sobre-o-projeto)
-- [Por que o Rastro existe?](#por-que-o-rastro-existe)
-- [Funcionalidades](#funcionalidades)
-- [Demonstração](#demonstração)
-- [Como funciona a análise](#como-funciona-a-análise)
-- [Tecnologias utilizadas](#tecnologias-utilizadas)
-- [Privacidade e tratamento de dados](#privacidade-e-tratamento-de-dados)
-- [Limitações conhecidas](#limitações-conhecidas)
-- [Executando localmente](#executando-localmente)
-- [Testes automatizados](#testes-automatizados)
-- [Estrutura do projeto](#estrutura-do-projeto)
-- [Desenvolvimento e uso de inteligência artificial](#desenvolvimento-e-uso-de-inteligência-artificial)
-- [Documentação](#documentação)
-- [Licença](#licença)
-- [Acesso ao projeto](#acesso-ao-projeto)
+**Hackathon de Natal, Papo de Dev RJ, 2026**  
+**Tema:** Segurança Pública  
+**Participante:** Pedro Victor Pereira Alves  
+**Área de atuação:** Cibersegurança  
+**Formato da entrega:** Aplicação web  
+**Pitch:** Descritivo completo com capturas de tela no documento complementar  
+**Perfil para divulgação em caso de premiação:** [Instagram, @tatucode](https://www.instagram.com/tatucode/)
 
 ---
 
 ## Sobre o projeto
 
-Os golpes digitais estão presentes em diferentes situações do cotidiano. Criminosos utilizam engenharia social, páginas fraudulentas, mensagens falsas e informações pessoais para construir abordagens convincentes e induzir pessoas a compartilhar dados, realizar pagamentos ou acessar conteúdos maliciosos.
+O Rastro é uma aplicação web gratuita desenvolvida para auxiliar pessoas na identificação de possíveis golpes digitais e na compreensão dos riscos presentes em mensagens e endereços eletrônicos.
 
-O Rastro surgiu no **Hackathon de Natal do Papo de Dev RJ 2026**, cujo tema foi segurança pública.
+O projeto surgiu no Hackathon de Natal do Papo de Dev RJ 2026, cujo tema é Segurança Pública, a partir da percepção de que muitas pessoas encontram dificuldades para reconhecer fraudes digitais e identificar medidas adequadas quando são expostas a essas situações.
 
-A proposta é transformar conhecimentos de segurança da informação em uma ferramenta acessível, permitindo que pessoas com diferentes níveis de familiaridade tecnológica compreendam melhor os sinais de possíveis fraudes.
+Criminosos utilizam engenharia social, páginas fraudulentas, mensagens falsas e informações pessoais para construir abordagens convincentes e induzir pessoas a compartilhar dados, realizar pagamentos ou acessar conteúdos maliciosos.
 
-Desenvolvido com HTML, CSS e JavaScript puro, o Rastro funciona diretamente no navegador, sem exigir instalação ou cadastro.
+Diante desse cenário, o Rastro transforma conhecimentos de segurança da informação em uma ferramenta acessível, reunindo três frentes principais: **análise, educação e orientação**.
 
-## Por que o Rastro existe?
+A plataforma permite analisar mensagens e links suspeitos, conhecer modalidades comuns de fraude por meio de exemplos educativos e encontrar orientações práticas para pessoas que já foram vítimas.
 
-Uma tentativa de golpe nem sempre apresenta sinais evidentes.
+Desenvolvido com HTML, CSS e JavaScript, o Rastro funciona diretamente no navegador, sem exigir cadastro ou instalação de um programa.
 
-Depois de um vazamento de dados, por exemplo, criminosos podem utilizar informações verdadeiras, como nome, CPF e outros dados pessoais, para construir abordagens que aparentam legitimidade.
+## Acesso à entrega
 
-Nesse cenário, reconhecer características suspeitas e compreender como agir são medidas importantes de prevenção.
+**Aplicação publicada na HostGator:**  
+https://tatucode.com.br
 
-O Rastro busca aproximar a segurança digital do cotidiano das pessoas, oferecendo recursos de análise, conteúdos educativos e orientações para situações de fraude.
+**Código-fonte:**  
+https://github.com/tatucode/rastro
 
-## Funcionalidades
+**Documentação complementar:**  
+[docs/perguntas-projeto.md](docs/perguntas-projeto.md)
+
+A aplicação pode ser acessada diretamente pelo navegador, tanto em computadores quanto em dispositivos móveis.
+
+## Versão entregue
+
+**Identificação da versão:** Em aberto
+
+**Link do commit:** Em aberto
+
+A versão identificada acima corresponde ao código-fonte e aos materiais apresentados nesta submissão. A aplicação publicada e os documentos devem corresponder à mesma versão entregue.
+
+O repositório será mantido acessível à organização durante o período de avaliação, conforme as regras do Hackathon.
+
+## Funcionalidades e resultados
 
 ### 1. Analisador de mensagens
 
@@ -71,7 +65,7 @@ Entre os indicadores analisados estão:
 - Tentativas de obter informações pessoais.
 - Mensagens que simulam instituições e centrais de atendimento.
 
-O resultado apresenta uma classificação acompanhada de explicações sobre os sinais identificados.
+O resultado apresenta uma classificação de risco acompanhada de explicações sobre os sinais identificados.
 
 ### 2. Analisador de links
 
@@ -81,12 +75,12 @@ Entre as verificações realizadas estão:
 
 - Domínios semelhantes aos de marcas conhecidas.
 - Possíveis erros de digitação.
-- Caracteres Unicode que imitam letras convencionais.
+- Caracteres Unicode que podem imitar letras convencionais.
 - Encurtadores de links.
 - Subdomínios e estruturas suspeitas.
 - Palavras e padrões associados a páginas fraudulentas.
 
-A comparação de domínios utiliza técnicas como a **distância de Levenshtein** e verificações de transposição de caracteres.
+A comparação de domínios utiliza técnicas como a distância de Levenshtein e verificações de transposição de caracteres. A análise também utiliza a biblioteca `tldts` para interpretar a estrutura dos domínios com base na Public Suffix List.
 
 ### 3. Biblioteca educativa de golpes
 
@@ -99,6 +93,8 @@ Apresenta histórias fictícias baseadas em situações comuns de fraude digital
 
 Cada exemplo apresenta a abordagem utilizada, os sinais de alerta, formas de prevenção e orientações relacionadas à situação.
 
+Os cenários apresentados têm finalidade educativa e não representam ocorrências reais.
+
 ### 4. Caí no golpe
 
 Área dedicada à orientação de pessoas que já sofreram algum tipo de fraude.
@@ -109,7 +105,7 @@ Disponibiliza um checklist interativo organizado em três momentos:
 - **Ainda hoje:** preservação de evidências, registro de ocorrência e comunicação com instituições.
 - **Nos próximos dias:** acompanhamento e cuidados preventivos diante de novas tentativas de fraude.
 
-A página também reúne links para canais externos de ajuda e denúncia, incluindo serviços da Polícia Civil, Polícia Federal, plataformas digitais e instituições financeiras.
+A página também reúne links para canais externos de ajuda e denúncia, incluindo serviços de instituições financeiras, autoridades e plataformas digitais.
 
 O checklist utiliza armazenamento local no navegador para preservar o progresso das marcações e oferece a opção de reiniciar o preenchimento.
 
@@ -121,169 +117,59 @@ O checklist utiliza armazenamento local no navegador para preservar o progresso 
 - Elementos visuais e orientações para facilitar a compreensão.
 - Acesso aos analisadores sem necessidade de cadastro.
 
----
-
-## Demonstração
-
-### Página inicial
-
-Apresentação do projeto e acesso às principais funcionalidades.
-
-![Página inicial do Rastro](docs/imagens/rastro-inicio.png)
-
-### Analisador de mensagens
-
-Identificação de características suspeitas em mensagens.
-
-![Analisador de mensagens](docs/imagens/rastro-analisador-msg.png)
-
-### Analisador de links
-
-Verificação de características estruturais e possíveis imitações de domínios.
-
-![Analisador de links](docs/imagens/rastro-analisador-link.png)
-
-### Checklist de orientação
-
-Orientações organizadas para pessoas que já foram vítimas de golpes.
-
-![Checklist do Rastro](docs/imagens/rastro-checklist.png)
-
-![Continuação do checklist do Rastro](docs/imagens/rastro-checklist-2.png)
-
-### Biblioteca educativa
-
-Exemplos fictícios de diferentes modalidades de fraude digital.
-
-![Biblioteca educativa de golpes](docs/imagens/rastro-golpes.png)
-
----
-
-## Como funciona a análise
-
-O Rastro utiliza regras próprias implementadas em JavaScript para identificar características que podem estar associadas a golpes digitais.
-
-### Análise de mensagens
-
-O analisador utiliza expressões regulares e verificações específicas para procurar padrões relacionados a:
-
-- Solicitações de informações pessoais.
-- Pedidos de pagamentos e transferências.
-- Linguagem de urgência.
-- Tentativas de obtenção de credenciais.
-- Abordagens que simulam instituições e serviços.
-
-### Análise de links
-
-O analisador realiza verificações estruturais e comparações entre caracteres e nomes de domínio.
-
-Entre as técnicas utilizadas estão:
-
-- Análise da estrutura do endereço eletrônico.
-- Comparação aproximada de nomes de domínio.
-- Distância de Levenshtein.
-- Identificação de possíveis transposições de caracteres.
-- Verificação de caracteres Unicode potencialmente confundíveis.
-
-A ferramenta também utiliza uma lista interna de 21 marcas para auxiliar na identificação de possíveis imitações.
-
-### Classificação dos resultados
-
-Após o processamento, os analisadores apresentam uma classificação em três níveis:
-
-| Classificação | Interpretação |
-|---|---|
-| **Alto risco** | Presença de diversos sinais suspeitos. |
-| **Médio risco** | Presença de características que merecem atenção. |
-| **Baixo risco** | Ausência de sinais fortes identificados pelas regras atuais. |
-
-A classificação representa uma avaliação baseada nos critérios implementados. Não constitui confirmação definitiva de que uma mensagem ou um endereço eletrônico seja fraudulento ou legítimo.
-
----
-
 ## Tecnologias utilizadas
 
 | Tecnologia | Aplicação |
-|---|---|
+| --- | --- |
 | HTML5 | Estrutura e organização das páginas. |
 | CSS3 | Estilização, responsividade e temas. |
 | JavaScript | Lógica de análise e interatividade. |
 | Expressões regulares | Identificação de padrões em mensagens. |
 | Unicode | Verificações relacionadas a caracteres potencialmente confundíveis. |
 | LocalStorage | Persistência local do progresso do checklist. |
-| Node.js | Execução dos testes automatizados. |
 | tldts | Identificação de domínios e subdomínios com base na Public Suffix List. |
+| Node.js | Execução dos testes automatizados. |
 | GitHub Actions | Automação da execução dos testes. |
 
 O projeto utiliza JavaScript puro, sem frameworks de desenvolvimento frontend ou backend próprio.
 
----
+## Como executar e testar
 
-## Privacidade e tratamento de dados
+O Rastro é uma aplicação web estática e pode ser acessado diretamente pelo navegador.
 
-A análise de mensagens e links acontece diretamente no navegador do usuário.
+### Acesso à versão publicada
 
-O Rastro foi desenvolvido para que os conteúdos inseridos nos analisadores não precisem ser enviados a servidores externos.
+1. Abra https://tatucode.com.br.
+2. Utilize a navegação para acessar as funcionalidades disponíveis.
+3. Explore os analisadores, a biblioteca educativa e a área de orientação.
 
-**Características de privacidade:**
+### Execução local
 
-- Não envia o conteúdo analisado para servidores externos.
-- Não abre automaticamente os links inseridos.
-- Não exige cadastro para utilizar os analisadores.
-- Não armazena o conteúdo das análises.
-- Utiliza armazenamento local exclusivamente para preservar o progresso do checklist.
+Para consultar o código e executar a aplicação localmente:
 
-O usuário deve continuar tomando cuidado ao inserir informações pessoais em qualquer ambiente digital.
-
----
-
-## Limitações conhecidas
-
-O Rastro utiliza regras próprias de análise para identificar possíveis sinais de golpes digitais. Sua capacidade de reconhecimento depende das características analisadas e dos critérios implementados.
-
-Atualmente:
-
-- O analisador de links utiliza uma lista interna de 21 marcas.
-- Não realiza consultas em tempo real a bases externas de reputação ou inteligência de ameaças.
-- Determinados domínios fraudulentos podem não apresentar sinais suficientes para serem identificados.
-- Conteúdos legítimos podem eventualmente apresentar características consideradas suspeitas.
-- Os canais de ajuda e denúncia são serviços externos, sujeitos aos procedimentos das respectivas instituições.
-
-Uma classificação de baixo risco não garante que uma mensagem ou um link seja seguro.
-
-O Rastro deve ser utilizado como ferramenta de apoio à análise e à tomada de decisões, não como substituto de soluções profissionais de segurança, instituições financeiras ou autoridades.
-
----
-
-## Executando localmente
-
-O Rastro é uma aplicação web estática e pode ser executado localmente.
-
-### 1. Clone o repositório
+**1. Clone o repositório:**
 
 ```bash
 git clone https://github.com/tatucode/rastro.git
 ```
 
-### 2. Acesse a pasta do projeto
+**2. Acesse a pasta do projeto:**
 
 ```bash
 cd rastro
 ```
 
-### 3. Execute a aplicação
+**3. Abra o arquivo `index.html` no navegador.**
 
-Abra o arquivo `index.html` no navegador.
+Também é possível utilizar a extensão Live Server, no Visual Studio Code, para executar o projeto em um servidor local de desenvolvimento.
 
-Também é possível utilizar a extensão **Live Server**, no Visual Studio Code, para executar o projeto em um servidor local de desenvolvimento.
-
----
-
-## Testes automatizados
+### Testes automatizados
 
 O projeto possui testes automatizados para verificar o comportamento dos analisadores de mensagens e links.
 
-Para executá-los localmente, é necessário ter o Node.js instalado.
+É necessário ter o Node.js instalado.
+
+Execute:
 
 ```bash
 node --test tests/*.test.cjs
@@ -291,9 +177,58 @@ node --test tests/*.test.cjs
 
 Os testes também são executados automaticamente pelo GitHub Actions a cada atualização da branch principal e em solicitações de pull request.
 
----
+## Percurso para avaliação
 
-## Estrutura do projeto
+O percurso abaixo permite que a organização consulte as principais funcionalidades da aplicação e observe seus resultados.
+
+**1. Acesse a página inicial**
+
+Abra https://tatucode.com.br e utilize a navegação para conhecer as áreas disponíveis.
+
+**2. Teste o analisador de mensagens**
+
+- Entre na área de análise.
+- Selecione a opção de análise de mensagens.
+- Clique em **Usar exemplo fictício**.
+- Execute a análise.
+- Confira a classificação de risco e as explicações dos sinais identificados.
+
+**3. Teste o analisador de links**
+
+- Acesse a opção de análise de links.
+- Utilize o exemplo fictício disponibilizado.
+- Execute a análise.
+- Confira as características identificadas na estrutura do endereço e a classificação apresentada.
+
+**4. Explore a biblioteca educativa**
+
+- Acesse a seção **Golpes**.
+- Abra as histórias disponíveis.
+- Consulte as abordagens fictícias, os sinais de alerta e as orientações preventivas.
+
+**5. Teste a área de orientação para vítimas**
+
+- Acesse a seção **Caí no golpe**.
+- Selecione uma situação.
+- Explore as orientações e o checklist.
+- Marque algumas tarefas e recarregue a página para verificar a persistência das marcações.
+- Explore a opção de reiniciar o checklist e sua confirmação.
+
+Os exemplos utilizados nos analisadores e na biblioteca educativa são fictícios e destinados à demonstração das funcionalidades. As classificações apresentadas são resultados das regras implementadas na aplicação, não confirmações definitivas de fraude ou legitimidade.
+
+## Configuração e variáveis de ambiente
+
+O Rastro é uma aplicação web estática, executada diretamente no navegador.
+
+**Não existem variáveis de ambiente obrigatórias ou opcionais para executar a aplicação.**
+
+O projeto não possui backend próprio, não exige configuração de credenciais e não necessita de serviços externos para executar seus analisadores.
+
+A biblioteca `tldts` utilizada pelo analisador de links já está incluída no repositório, em `js/vendor/tldts.umd.min.js`.
+
+## Organização do projeto
+
+A estrutura principal do repositório está organizada da seguinte maneira:
 
 ```text
 rastro/
@@ -339,27 +274,53 @@ rastro/
 └── index.html
 ```
 
----
+## Documentação complementar
+
+Consulte o documento [docs/perguntas-projeto.md](docs/perguntas-projeto.md), que apresenta as respostas às quatro perguntas obrigatórias do Hackathon:
+
+1. Motivação para o desenvolvimento.
+2. Impacto social do projeto.
+3. Funcionamento da solução.
+4. Pitch do projeto.
+
+O documento também apresenta a bibliografia utilizada para fundamentar as informações e orientações relacionadas ao projeto, além de capturas de tela da aplicação.
+
+## Limitações e próximos passos
+
+O Rastro utiliza regras próprias de análise para identificar possíveis sinais de golpes digitais em mensagens e endereços eletrônicos. Sua capacidade de reconhecimento depende das características analisadas e dos critérios implementados.
+
+Atualmente:
+
+- O analisador de links utiliza uma lista interna de 21 marcas.
+- Não realiza consultas em tempo real a bases externas de reputação ou inteligência de ameaças.
+- Determinados domínios fraudulentos podem não apresentar sinais suficientes para serem identificados.
+- Conteúdos legítimos podem eventualmente apresentar características consideradas suspeitas.
+- Os canais de ajuda e denúncia são serviços externos, sujeitos aos procedimentos das respectivas instituições.
+
+Uma classificação de baixo risco não garante que uma mensagem ou um link seja seguro.
+
+O Rastro deve ser utilizado como ferramenta de apoio à análise e à tomada de decisões, não como substituto de soluções profissionais de segurança, instituições financeiras ou autoridades.
+
+Entre as possibilidades de evolução estão:
+
+- Ampliação da lista de marcas e instituições utilizadas na comparação de domínios.
+- Aprimoramento das regras de identificação de mensagens e links suspeitos.
+- Inclusão de novas categorias de golpes na biblioteca educativa.
+- Ampliação e atualização dos canais externos de ajuda e denúncia.
+- Expansão das orientações destinadas a pessoas que já foram vítimas.
+- Possíveis integrações com fontes externas confiáveis de inteligência sobre ameaças, mediante avaliação técnica e de privacidade.
+
+Essas possibilidades representam melhorias futuras e não funcionalidades atualmente disponíveis na aplicação.
 
 ## Desenvolvimento e uso de inteligência artificial
 
 Durante o desenvolvimento, ferramentas de inteligência artificial foram utilizadas como apoio à elaboração, organização e revisão de partes do código e da documentação.
 
-As ferramentas **Claude e ChatGPT** auxiliaram em atividades relacionadas ao desenvolvimento, análise de soluções e revisão de conteúdo.
+As ferramentas Claude e ChatGPT auxiliaram em atividades relacionadas ao desenvolvimento, análise de soluções e revisão de conteúdo.
 
 As decisões sobre a proposta, as funcionalidades, a estrutura e a direção do projeto foram conduzidas pelo autor.
 
 A inteligência artificial foi utilizada como recurso auxiliar, não como integrante da equipe ou autora independente do projeto.
-
----
-
-## Documentação
-
-Para conhecer melhor a proposta, o impacto social, o funcionamento e as decisões de desenvolvimento, consulte:
-
-[Documentação do projeto — perguntas e respostas](docs/perguntas-projeto.md).
-
----
 
 ## Licença
 
@@ -367,12 +328,13 @@ O Rastro é distribuído sob a licença MIT.
 
 Consulte o arquivo [LICENSE](LICENSE) para conhecer os termos de utilização, modificação e distribuição do projeto.
 
----
+A biblioteca de terceiros utilizada pelo projeto possui seus respectivos avisos de licença em [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).
 
 ## Acesso ao projeto
 
-- **Aplicação publicada:** https://tatucode.com.br
+- **Aplicação publicada na HostGator:** https://tatucode.com.br
 - **Repositório GitHub:** https://github.com/tatucode/rastro
+- **Documentação complementar:** [docs/perguntas-projeto.md](docs/perguntas-projeto.md)
 
 ---
 

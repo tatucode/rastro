@@ -1,29 +1,34 @@
-# Rastro
+# Entendimento do projeto: Rastro
 
 **Ferramenta de rastreamento e prevenção de golpes digitais.**
 
-## Documentação do Projeto
-## 1. O que motivou a criação do projeto?
+[Voltar à apresentação do projeto](../README.md)
+
+## 1. O que motivou você a fazer esse projeto?
 
 O Rastro surgiu da percepção de que golpes digitais representam um risco para pessoas com diferentes idades, experiências e níveis de conhecimento tecnológico.
 
-Mensagens fraudulentas, links falsos, tentativas de roubo de dados e abordagens que exploram a confiança das pessoas são exemplos de situações que podem causar prejuízos financeiros e comprometer informações pessoais.
+Mensagens fraudulentas, links falsos, tentativas de roubo de dados e abordagens que exploram a confiança das pessoas são exemplos de situações que podem causar prejuízos financeiros e comprometer informações pessoais. [B1] [B4]
 
-Além da exposição a essas ameaças, muitas pessoas encontram dificuldades para reconhecer sinais de fraude e, quando são vítimas, nem sempre sabem quais medidas tomar ou onde procurar ajuda.
+Além da exposição a essas ameaças, muitas pessoas encontram dificuldades para reconhecer sinais de fraude e, quando são vítimas, nem sempre sabem quais medidas tomar ou onde procurar ajuda. [B2]
 
 Diante desse cenário, surgiu a proposta de desenvolver uma plataforma acessível que reúna recursos de análise, educação e orientação. O objetivo é facilitar o reconhecimento de possíveis golpes, explicar como essas abordagens funcionam e apresentar caminhos para quem precisa agir após uma fraude.
 
+A escolha desse problema também está relacionada à importância da educação em segurança da informação como instrumento de prevenção. Compreender como criminosos utilizam engenharia social, mensagens falsas e páginas fraudulentas permite que as pessoas desenvolvam uma postura mais consciente diante de situações suspeitas. [B1] [B5]
+
+O Rastro procura transformar esse conhecimento em uma experiência prática, aproximando informações sobre segurança digital do cotidiano das pessoas.
+
 ## 2. Qual é o impacto social do projeto?
 
-O **Rastro — Ferramenta de rastreamento e prevenção de golpes digitais** surgiu da percepção de que golpes digitais representam um risco para pessoas com diferentes idades, experiências e níveis de conhecimento tecnológico.
+O Rastro busca contribuir para a prevenção de golpes digitais, a educação em segurança da informação e a orientação de pessoas que já foram vítimas de fraudes.
 
 O projeto foi desenvolvido considerando três públicos principais:
 
 - **Pessoas com pouco conhecimento técnico:** podem ter dificuldade para reconhecer mensagens fraudulentas, identificar endereços falsos e compreender técnicas de engenharia social. O Rastro procura tornar esses sinais mais compreensíveis por meio de análises acompanhadas de explicações.
 - **Pessoas expostas a tentativas de fraude:** podem utilizar os analisadores e a biblioteca educativa para compreender características comuns de golpes e adotar uma postura mais cautelosa antes de clicar em links, compartilhar informações ou realizar pagamentos.
-- **Pessoas que já foram vítimas:** podem encontrar orientações iniciais por meio do checklist, que organiza medidas relacionadas à proteção de contas, contato com instituições financeiras, preservação de evidências e acesso a canais externos de ajuda e denúncia.
+- **Pessoas que já foram vítimas:** podem encontrar orientações iniciais por meio do checklist, que organiza medidas relacionadas à proteção de contas, contato com instituições financeiras, preservação de evidências e acesso a canais externos de ajuda e denúncia. [B2] [B3]
 
-Um dos aspectos da contribuição social do Rastro está em reunir, em um único ambiente, informações que normalmente exigiriam que a vítima procurasse diferentes instituições e serviços por conta própria. Ao apresentar caminhos para registrar ocorrências, comunicar fraudes e denunciar perfis ou conteúdos em plataformas digitais, o projeto facilita o acesso a orientações e aos canais adequados para cada situação.
+Um dos aspectos da contribuição social do Rastro está em reunir, em um único ambiente, informações que normalmente exigiriam que a vítima procurasse diferentes instituições e serviços por conta própria. Ao apresentar caminhos para registrar ocorrências, comunicar fraudes e denunciar perfis ou conteúdos em plataformas digitais, o projeto facilita o acesso a orientações e aos canais adequados para cada situação. [B2] [B5]
 
 O benefício esperado está na possibilidade de ajudar os usuários a reconhecer sinais de risco, compreender melhor as abordagens utilizadas por criminosos e identificar medidas de prevenção e encaminhamento diante de uma fraude.
 
@@ -38,19 +43,19 @@ Os resultados dessa avaliação poderão indicar se a ferramenta está contribui
 
 O Rastro busca tornar a segurança digital mais acessível, oferecendo ferramentas de análise, conteúdos educativos e orientações práticas que auxiliam as pessoas a reconhecer situações suspeitas, agir com mais consciência e encontrar caminhos para buscar ajuda. Dessa forma, o projeto contribui para a disseminação do conhecimento sobre segurança da informação e para a construção de uma cultura de prevenção contra golpes digitais.
 
-## 3. Como o projeto funciona?
+## 3. Como o seu projeto funciona?
 
-O Rastro é uma ferramenta web de rastreamento e prevenção de golpes digitais, desenvolvida com HTML, CSS e JavaScript puro. A aplicação pode ser acessada diretamente pelo navegador, sem necessidade de instalação ou cadastro.
+O Rastro é uma aplicação web de rastreamento e prevenção de golpes digitais, desenvolvida com HTML, CSS e JavaScript puro. A aplicação pode ser acessada diretamente pelo navegador, sem necessidade de instalação ou cadastro.
 
-A interface foi desenvolvida para se adaptar a diferentes tamanhos de tela. Sua responsividade foi verificada por meio de testes realizados em dispositivos móveis, permitindo a utilização da plataforma em diferentes contextos de acesso.
+Sua interface foi desenvolvida para se adaptar a diferentes tamanhos de tela, permitindo a utilização em computadores e dispositivos móveis. A aplicação também possui alternância entre tema claro e escuro.
 
-A aplicação possui três áreas principais:
+O projeto reúne três frentes principais: análise de mensagens e links, educação sobre modalidades de fraude e orientação para pessoas que já foram vítimas.
 
-### 3.1. Analisador de mensagens e links
+### 3.1. Analisador de mensagens
 
-O usuário pode inserir uma mensagem ou um endereço eletrônico para que o Rastro analise possíveis sinais de fraude.
+O usuário pode inserir uma mensagem suspeita para que o Rastro procure características frequentemente presentes em tentativas de golpe.
 
-No analisador de mensagens, são utilizadas regras e expressões regulares para identificar características frequentemente presentes em tentativas de golpe, como:
+São utilizadas regras próprias e expressões regulares para identificar indicadores como:
 
 - Solicitações de senhas, códigos de verificação ou informações pessoais.
 - Pedidos de transferências e pagamentos.
@@ -58,56 +63,93 @@ No analisador de mensagens, são utilizadas regras e expressões regulares para 
 - Mensagens que simulam centrais de atendimento e instituições.
 - Tentativas de induzir o usuário a fornecer dados sensíveis.
 
-No analisador de links, são verificadas características como:
+Após o processamento, o analisador apresenta uma classificação de risco, alto, médio ou baixo, acompanhada de explicações sobre os sinais identificados. [B1]
+
+### 3.2. Analisador de links
+
+O analisador de links verifica características estruturais de endereços eletrônicos que podem estar associadas a tentativas de fraude ou imitação de serviços legítimos. [B1]
+
+Entre as verificações realizadas estão:
 
 - Semelhanças entre domínios e nomes de marcas.
 - Possíveis erros de digitação e troca de caracteres.
-- Presença de caracteres Unicode que podem imitar letras convencionais.
+- Presença de caracteres Unicode que podem imitar letras convencionais. [B6]
 - Utilização de encurtadores de links.
 - Subdomínios, hífens e terminações de domínio.
 - Palavras e estruturas consideradas suspeitas.
 
-Para comparar domínios semelhantes, o analisador utiliza a distância de Levenshtein e considera também transposições de caracteres, como a troca de posição entre letras vizinhas.
+Para comparar nomes de domínio, o analisador utiliza a distância de Levenshtein e considera também transposições de caracteres, como a troca de posição entre letras vizinhas. [B9.1] [B9.2]
 
-Ao final, a ferramenta apresenta uma classificação de risco — alto, médio ou baixo — acompanhada de explicações sobre os sinais identificados.
+A aplicação utiliza a biblioteca `tldts`, incluída localmente em `js/vendor/tldts.umd.min.js`, para interpretar a estrutura dos domínios com base na Public Suffix List.
 
-O processamento ocorre diretamente no navegador. O Rastro não abre os endereços inseridos, não envia o conteúdo analisado para servidores externos e não armazena o conteúdo das análises.
+O analisador também utiliza uma lista interna de 21 marcas para auxiliar na identificação de possíveis imitações.
 
-### 3.2. Área educativa: Golpes
+A classificação apresentada é baseada nos critérios implementados e não representa confirmação definitiva de que um endereço eletrônico seja fraudulento ou legítimo.
+
+### 3.3. Área educativa: Golpes
 
 A seção Golpes apresenta quatro histórias fictícias que simulam situações comuns de fraude digital:
 
 1. **Falsa central bancária:** uma tentativa de enganar a vítima por meio de uma falsa comunicação de instituição financeira.
 2. **Falsa emergência familiar:** um criminoso se passa por um familiar ou conhecido para solicitar dinheiro.
-3. **Golpe relacionado a vazamento de dados:** informações pessoais são utilizadas para tornar uma abordagem fraudulenta mais convincente.
+3. **Golpe relacionado a vazamento de dados:** informações pessoais são utilizadas para tornar uma abordagem fraudulenta mais convincente. [B4]
 4. **Falsa taxa de entrega:** a vítima recebe uma comunicação sobre uma suposta taxa ou problema na entrega de uma encomenda.
 
 Cada exemplo apresenta a situação, os sinais de alerta, a explicação de como o golpe funciona, formas de prevenção e orientações sobre o que fazer caso a pessoa já tenha sido vítima.
 
-Os cenários, nomes e dados utilizados são fictícios e têm finalidade exclusivamente educativa.
+Os cenários, nomes e dados utilizados são fictícios e têm finalidade exclusivamente educativa. Não representam pessoas reais ou ocorrências efetivamente registradas.
 
-### 3.3. Área "Caí no golpe"
+### 3.4. Área "Caí no golpe"
 
 Essa área foi desenvolvida para orientar pessoas que já sofreram algum tipo de fraude.
 
-O usuário pode selecionar situações relacionadas ao ocorrido e acompanhar um checklist de medidas recomendadas, organizado de acordo com a urgência das ações e as características da situação informada.
+O usuário pode selecionar situações relacionadas ao ocorrido e acompanhar um checklist de medidas recomendadas, organizado de acordo com a urgência das ações e as características da situação informada. [B2]
 
 Entre as orientações estão ações relacionadas a:
 
-- Contato com a instituição financeira, quando houver movimentação ou prejuízo financeiro.
+- Contato com a instituição financeira, quando houver movimentação ou prejuízo financeiro. [B3]
 - Proteção de contas e alteração de credenciais comprometidas.
 - Preservação de evidências, como mensagens, comprovantes e registros.
 - Registro de boletim de ocorrência.
 - Denúncia de perfis, números ou conteúdos diretamente nas plataformas digitais.
-- Busca por canais externos de ajuda e comunicação de ocorrências, como os disponibilizados pela Polícia Civil, Polícia Federal e serviços especializados.
+- Busca por canais externos de ajuda e comunicação de ocorrências. [B2] [B5]
 
-A seção também reúne links para recursos de orientação e consulta, como o Registrato, do Banco Central, e o material educativo do CERT.br.
+A seção também reúne links para recursos externos de orientação e consulta, como serviços da Polícia Civil, Polícia Federal, Banco Central e CERT.br.
 
-O checklist possui acompanhamento de progresso e utiliza o armazenamento local do navegador (`localStorage`) para preservar o estado das marcações.
+O checklist possui acompanhamento de progresso e utiliza o armazenamento local do navegador (`localStorage`) para preservar o estado das marcações. O usuário também pode reiniciar o preenchimento por meio de uma opção com confirmação.
 
 Os canais apresentados são externos: o Rastro orienta o usuário sobre onde procurar ajuda, mas não recebe denúncias, não registra boletins de ocorrência e não encaminha relatos automaticamente às instituições ou autoridades.
 
-## 4. Origem dos dados e funcionamento da análise
+### 3.5. Tecnologias e métodos utilizados
+
+O projeto foi desenvolvido utilizando:
+
+- **HTML5:** estruturação das páginas.
+- **CSS3:** estilização, responsividade e temas.
+- **JavaScript:** lógica de análise e interatividade.
+- **Expressões regulares:** identificação de padrões em mensagens.
+- **Unicode:** verificações relacionadas a caracteres potencialmente confundíveis. [B6]
+- **Levenshtein:** comparação aproximada entre nomes de domínio. [B9.1]
+- **tldts:** interpretação de domínios e subdomínios com base na Public Suffix List.
+- **LocalStorage:** persistência local do progresso do checklist.
+- **Node.js:** execução dos testes automatizados.
+- **GitHub Actions:** automação da execução dos testes.
+
+O Rastro não possui backend próprio. O processamento das mensagens e dos links ocorre diretamente no navegador, sem envio do conteúdo analisado para servidores externos.
+
+### 3.6. Testes e verificação
+
+O projeto possui testes automatizados para verificar o comportamento dos analisadores de mensagens e links, executados localmente com Node.js e também por meio do GitHub Actions.
+
+O percurso principal da aplicação foi verificado na versão publicada, incluindo navegação, utilização das funcionalidades e interação com o checklist em computadores e dispositivos móveis.
+
+A execução dos testes automatizados pode ser reproduzida com:
+
+```bash
+node --test tests/*.test.cjs
+```
+
+### 3.7. Origem dos dados e limitações
 
 O Rastro não utiliza bases externas de inteligência contra ameaças, serviços de reputação de domínios ou consultas em tempo real para classificar os conteúdos.
 
@@ -117,25 +159,13 @@ O analisador de links utiliza uma lista interna de 21 marcas para identificar po
 
 Os exemplos utilizados na aplicação são fictícios. Os domínios com terminação `.example`, assim como os nomes e valores apresentados nas histórias, são destinados à demonstração e não representam ocorrências reais.
 
-As regras foram desenvolvidas com base em características conhecidas de golpes digitais e em referências sobre segurança da informação, identificação de phishing, vazamento de dados, estrutura de URLs e comparação de sequências de caracteres.
+A ferramenta não garante que um endereço ou uma mensagem classificados como de baixo risco sejam seguros. Determinados domínios fraudulentos podem não apresentar sinais suficientes para serem identificados, assim como conteúdos legítimos podem eventualmente apresentar características consideradas suspeitas.
 
-Os links externos disponíveis na área "Caí no golpe" são utilizados para direcionar o usuário a serviços e materiais de orientação. Eles não participam do processamento nem da classificação das mensagens e dos endereços analisados.
+As regras foram desenvolvidas considerando características conhecidas de golpes digitais e referências sobre segurança da informação, identificação de phishing, vazamento de dados, estrutura de URLs, Unicode e comparação de sequências de caracteres, relacionadas na bibliografia deste documento. [B1] [B4] [B6] [B7] [B8] [B9.1] [B9.2]
 
-## 5. Limitações conhecidas
+### 3.8. Escalabilidade e possibilidades futuras
 
-O Rastro utiliza regras próprias de análise para identificar possíveis sinais de golpes digitais em mensagens e endereços eletrônicos. Como toda solução baseada em critérios de identificação, sua capacidade de reconhecimento depende das características analisadas e das regras implementadas.
-
-Atualmente, o analisador de links utiliza uma lista interna de 21 marcas e não realiza consultas a bases externas de reputação ou inteligência de ameaças em tempo real. Por isso, determinados domínios fraudulentos podem não apresentar sinais suficientes para serem identificados, assim como conteúdos legítimos podem eventualmente apresentar características consideradas suspeitas.
-
-A ferramenta também não garante que um endereço ou uma mensagem classificados como de baixo risco sejam seguros. Seus resultados devem ser utilizados como apoio à análise e à tomada de decisões, e não como confirmação definitiva da legitimidade de um conteúdo.
-
-Quanto à área de orientação, os canais de ajuda e denúncia apresentados são serviços externos, sujeitos aos procedimentos e critérios das respectivas instituições. O Rastro facilita o acesso a esses recursos, mas não realiza o registro ou o encaminhamento automático de ocorrências.
-
-## 6. Escalabilidade e possibilidades futuras
-
-O Rastro foi estruturado de maneira que suas funcionalidades possam receber melhorias e novas implementações.
-
-Por ser uma aplicação web, pode ser disponibilizado por meio de um endereço eletrônico, permitindo que diferentes públicos acessem seus recursos diretamente pelo navegador, sem precisar instalar um programa.
+Por ser uma aplicação web, o Rastro pode ser disponibilizado por meio de um endereço eletrônico, permitindo que diferentes públicos acessem seus recursos diretamente pelo navegador, sem precisar instalar um programa.
 
 A responsividade da interface também favorece sua utilização em computadores e dispositivos móveis, ampliando as possibilidades de acesso.
 
@@ -152,7 +182,7 @@ Entre as possibilidades de evolução estão:
 
 Essas possibilidades representam melhorias futuras e não funcionalidades atualmente disponíveis na aplicação.
 
-## 7. Pitch do projeto
+## 4. Faça o pitch do seu projeto
 
 **Um clique pode ser suficiente para iniciar um golpe. Saber identificar o risco e como agir pode fazer toda a diferença.**
 
@@ -170,7 +200,43 @@ O Rastro transforma conhecimento de segurança da informação em uma experiênc
 
 **Porque segurança digital não deve ser um conhecimento restrito a quem entende de tecnologia. Deve ser acessível a todos.**
 
-## 8. Uso de inteligência artificial
+### Demonstração visual do projeto
+
+As capturas de tela abaixo complementam o pitch e apresentam as principais áreas da aplicação.
+
+#### Página inicial
+
+Apresentação do projeto e acesso às principais funcionalidades.
+
+![Página inicial do Rastro](imagens/rastro-inicio.png)
+
+#### Analisador de mensagens
+
+Identificação de características suspeitas em mensagens.
+
+![Analisador de mensagens do Rastro](imagens/rastro-analisador-msg.png)
+
+#### Analisador de links
+
+Verificação de características estruturais e possíveis imitações de domínios.
+
+![Analisador de links do Rastro](imagens/rastro-analisador-link.png)
+
+#### Área de orientação para vítimas
+
+Checklist de medidas de orientação e proteção.
+
+![Checklist do Rastro](imagens/rastro-checklist.png)
+
+![Continuação do checklist do Rastro](imagens/rastro-checklist-2.png)
+
+#### Biblioteca educativa
+
+Exemplos fictícios de diferentes modalidades de fraude digital.
+
+![Biblioteca educativa de golpes](imagens/rastro-golpes.png)
+
+## Uso de inteligência artificial
 
 Durante o desenvolvimento do projeto, foi utilizada inteligência artificial como ferramenta de apoio para auxiliar na elaboração, organização e revisão de partes do código e da documentação.
 
@@ -178,48 +244,93 @@ As ferramentas Claude e ChatGPT foram utilizadas como apoio ao processo de desen
 
 A inteligência artificial foi utilizada como recurso auxiliar, não como integrante da equipe ou autora independente do projeto.
 
-## 9. Imagens do projeto
+## Bibliografia
 
-### Página inicial
+As referências abaixo fundamentam conceitos, orientações e técnicas relacionadas à prevenção de golpes digitais, segurança da informação, análise de endereços eletrônicos e comparação de caracteres.
 
-![Página inicial do Rastro](imagens/rastro-inicio.png)
+### B1: CERT.br. Phishing e Outros Golpes
 
-### Analisador de mensagens
+- **Autor ou instituição:** Centro de Estudos, Resposta e Tratamento de Incidentes de Segurança no Brasil (CERT.br).
+- **Publicação:** Cartilha de Segurança para Internet, fascículo Phishing e Outros Golpes.
+- **Link:** https://cartilha.cert.br/fasciculos/#phishing-e-outros-golpes
+- **Data de acesso registrada:** 19/12/2026.
+- **Informação utilizada:** conceitos e características de phishing e abordagens fraudulentas.
+- **Onde foi utilizada:** motivação do projeto, analisador de mensagens, biblioteca educativa e orientações preventivas.
 
-![Analisador de mensagens do Rastro](imagens/rastro-analisador-msg.png)
+### B2: CERT.br. Golpes: Caiu? Veja o que Fazer
 
-### Analisador de links
+- **Autor ou instituição:** Centro de Estudos, Resposta e Tratamento de Incidentes de Segurança no Brasil (CERT.br).
+- **Publicação:** Maio de 2026.
+- **Link:** https://cartilha.cert.br/fasciculos/#golpes-o-que-fazer
+- **Data de acesso registrada:** 19/12/2026.
+- **Informação utilizada:** orientações gerais para pessoas que sofreram golpes digitais e medidas que podem ser adotadas após uma fraude.
+- **Onde foi utilizada:** área "Caí no golpe" e resposta sobre impacto social.
 
-![Analisador de links do Rastro](imagens/rastro-analisador-link.png)
+### B3: Banco Central do Brasil. O que é e como funciona o Mecanismo Especial de Devolução (MED)?
 
-### Checklist — Caí no golpe
+- **Autor ou instituição:** Banco Central do Brasil.
+- **Link:** https://www.bcb.gov.br/meubc/faqs/p/o-que-e-e-como-funciona-o-mecanismo-especial-de-devolucao-med
+- **Data de acesso registrada:** 19/12/2026.
+- **Informação utilizada:** orientação relacionada ao Mecanismo Especial de Devolução e aos procedimentos aplicáveis a situações envolvendo fraudes no Pix.
+- **Onde foi utilizada:** orientações da área "Caí no golpe".
 
-![Checklist Caí no golpe](imagens/rastro-checklist.png)
-![Checklist Caí no golpe](imagens/rastro-checklist-2.png)
+### B4: CERT.br. Vazamento de Dados
 
-### Biblioteca educativa — Golpes
+- **Autor ou instituição:** Centro de Estudos, Resposta e Tratamento de Incidentes de Segurança no Brasil (CERT.br).
+- **Link:** https://cartilha.cert.br/fasciculos/#vazamento-de-dados
+- **Data de acesso registrada:** 19/12/2026.
+- **Informação utilizada:** conceitos e riscos associados à exposição de informações pessoais.
+- **Onde foi utilizada:** motivação do projeto e exemplo educativo relacionado a vazamento de dados.
 
-![Página de golpes do Rastro](imagens/rastro-golpes.png)
+### B5: CERT.br. Cartilha de Segurança para Internet
 
-## 10. Bibliografia
+- **Autor ou instituição:** Centro de Estudos, Resposta e Tratamento de Incidentes de Segurança no Brasil (CERT.br).
+- **Link:** https://cartilha.cert.br/
+- **Data de acesso registrada:** 19/12/2026.
+- **Informação utilizada:** orientações gerais de segurança na internet e prevenção de riscos digitais.
+- **Onde foi utilizada:** fundamentação das orientações preventivas e educativas apresentadas na aplicação.
 
-**B1 — CERT.br.** *Phishing e Outros Golpes*. Disponível em: https://cartilha.cert.br/fasciculos/#phishing-e-outros-golpes. Acesso em: 19 dez. 2026.
+### B6: Unicode Consortium. Unicode Technical Standard #39: Unicode Security Mechanisms
 
-**B2 — CERT.br.** *Golpes: Caiu? Veja o que Fazer*. Maio de 2026. Disponível em: https://cartilha.cert.br/fasciculos/#golpes-o-que-fazer. Acesso em: 19 dez. 2026.
+- **Autor ou instituição:** Unicode Consortium.
+- **Link:** https://www.unicode.org/reports/tr39/
+- **Data de acesso:** 19/12/2026.
+- **Informação utilizada:** mecanismos de segurança relacionados a caracteres Unicode visualmente confundíveis.
+- **Onde foi utilizada:** explicação das verificações de caracteres potencialmente confundíveis no analisador de links.
 
-**B3 — Banco Central do Brasil.** *O que é e como funciona o Mecanismo Especial de Devolução (MED)?* Disponível em: https://www.bcb.gov.br/meubc/faqs/p/o-que-e-e-como-funciona-o-mecanismo-especial-de-devolucao-med. Acesso em: 19 dez. 2026.
+### B7: IETF. RFC 3492: Punycode: A Bootstring encoding of Unicode for Internationalized Domain Names in Applications (IDNA)
 
-**B4 — CERT.br.** *Vazamento de Dados*. Disponível em: https://cartilha.cert.br/fasciculos/#vazamento-de-dados. Acesso em: 19 dez. 2026.
+- **Autor ou instituição:** Internet Engineering Task Force (IETF).
+- **Publicação:** Março de 2003.
+- **Link:** https://www.rfc-editor.org/rfc/rfc3492
+- **Data de acesso:** 19/12/2026.
+- **Informação utilizada:** referência técnica sobre codificação de caracteres Unicode em nomes de domínio internacionalizados.
+- **Onde foi utilizada:** fundamentação técnica das verificações relacionadas a nomes de domínio e caracteres Unicode.
 
-**B5 — CERT.br.** *Cartilha de Segurança para Internet*. Disponível em: https://cartilha.cert.br/. Acesso em: 19 dez. 2026.
+### B8: MDN Web Docs. URL: Web API
 
-**B6 — Unicode Consortium.** *Unicode Technical Standard #39: Unicode Security Mechanisms*. Disponível em: https://www.unicode.org/reports/tr39/.
+- **Autor ou instituição:** MDN Web Docs.
+- **Link:** https://developer.mozilla.org/en-US/docs/Web/API/URL
+- **Data de acesso:** 19/12/2026.
+- **Informação utilizada:** referência técnica sobre a interface URL e a interpretação de componentes de endereços eletrônicos.
+- **Onde foi utilizada:** fundamentação da análise estrutural de URLs.
 
-**B7 — IETF.** *RFC 3492: Punycode: A Bootstring encoding of Unicode for Internationalized Domain Names in Applications (IDNA)*. Março de 2003. Disponível em: https://www.rfc-editor.org/rfc/rfc3492.
+### B9: Referências acadêmicas sobre comparação de sequências e correção de erros de digitação
 
-**B8 — MDN Web Docs.** *URL: Web API*. Disponível em: https://developer.mozilla.org/en-US/docs/Web/API/URL.
+#### B9.1: Levenshtein, Vladimir I. Binary codes capable of correcting deletions, insertions, and reversals.
 
-**B9 — Referências acadêmicas sobre comparação de sequências e correção de erros de digitação:**
+- **Autor:** Vladimir I. Levenshtein.
+- **Publicação:** Soviet Physics Doklady, v. 10, n. 8, 1966.
+- **Informação utilizada:** fundamento matemático da distância de Levenshtein, utilizada para comparar sequências de caracteres.
+- **Onde foi utilizada:** explicação da comparação aproximada de nomes de domínio no analisador de links.
 
-- LEVENSHTEIN, Vladimir I. *Binary codes capable of correcting deletions, insertions, and reversals*. Soviet Physics Doklady, v. 10, n. 8, 1966.
-- DAMERAU, Fred J. *A technique for computer detection and correction of spelling errors*. Communications of the ACM, v. 7, n. 3, 1964.
+#### B9.2: Damerau, Fred J. A technique for computer detection and correction of spelling errors.
+
+- **Autor:** Fred J. Damerau.
+- **Publicação:** Communications of the ACM, v. 7, n. 3, 1964.
+- **Informação utilizada:** referência sobre identificação e correção de erros de digitação, incluindo transposições de caracteres.
+- **Onde foi utilizada:** fundamentação da verificação de transposições de caracteres no analisador de links.
+
+---
+
+**Rastro: Ferramenta de rastreamento e prevenção de golpes digitais.**
