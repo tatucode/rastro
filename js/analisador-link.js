@@ -1,3 +1,4 @@
+
 (function () {
     "use strict";
 
@@ -45,17 +46,27 @@
         { nome: "PicPay", chaves: ["picpay"], oficiais: ["picpay.com"] },
         { nome: "Mercado Pago", chaves: ["mercadopago"], oficiais: ["mercadopago.com.br", "mercadopago.com"] },
         { nome: "Mercado Livre", chaves: ["mercadolivre", "mercadolibre"], oficiais: ["mercadolivre.com.br", "mercadolivre.com", "mercadolibre.com"] },
+        { nome: "Gov BR", chaves: ["govbr"], oficiais: ["gov.br"] },
         { nome: "Correios", chaves: ["correios"], oficiais: ["correios.com.br"] },
         { nome: "WhatsApp", chaves: ["whatsapp"], oficiais: ["whatsapp.com", "whatsapp.net", "wa.me"] },
         { nome: "Netflix", chaves: ["netflix"], oficiais: ["netflix.com"] },
         { nome: "Serasa", chaves: ["serasa"], oficiais: ["serasa.com.br", "serasaexperian.com.br"] },
         { nome: "Shopee", chaves: ["shopee"], oficiais: ["shopee.com.br", "shopee.com"] },
-        { nome: "Google", chaves: ["google"], oficiais: ["google.com", "google.com.br"] },
+        { nome: "Google", chaves: ["google"], oficiais: ["google.com", "google.com.br", "googleapis.com"] },
         { nome: "Apple", chaves: ["apple"], oficiais: ["apple.com", "apple.com.br"] },
-        { nome: "Microsoft", chaves: ["microsoft"], oficiais: ["microsoft.com", "microsoft.com.br"] },
+        { nome: "Microsoft", chaves: ["microsoft"], oficiais: ["microsoft.com", "microsoft.com.br", "microsoftonline.com"] },
         { nome: "Facebook", chaves: ["facebook"], oficiais: ["facebook.com"] },
         { nome: "Instagram", chaves: ["instagram"], oficiais: ["instagram.com"] },
-        { nome: "Twitter", chaves: ["twitter"], oficiais: ["twitter.com"] }
+        { nome: "Twitter", chaves: ["twitter"], oficiais: ["twitter.com"] },
+        { nome: "Amazon", chaves: ["amazon"], oficiais: ["amazon.com", "amazon.com.br"] },
+        { nome: "iFood", chaves: ["ifood"], oficiais: ["ifood.com.br"] },
+        { nome: "Uber", chaves: ["uber"], oficiais: ["uber.com", "uber.com.br"] },
+        { nome: "Vivo", chaves: ["vivo"], oficiais: ["vivo.com.br"] },
+        { nome: "Claro", chaves: ["claro"], oficiais: ["claro.com.br"] },
+        { nome: "TIM", chaves: ["tim"], oficiais: ["tim.com.br"] },
+        { nome: "C6 Bank", chaves: ["c6bank"], oficiais: ["c6bank.com.br"] },
+        { nome: "PagBank", chaves: ["pagbank"], oficiais: ["pagbank.com.br"] },
+        { nome: "Banco PAN", chaves: ["bancopan"], oficiais: ["bancopan.com.br"] }
     ];
 
     const PALAVRAS_DE_GOLPE =
@@ -64,7 +75,7 @@
     const RESUMOS_LINK = {
         alto: "Esse endereço tem sinais fortes de golpe. Não abra. Se precisar entrar no serviço, digite o endereço oficial direto no navegador ou use o app.",
         medio: "Tem coisa estranha nesse link. Não clique por enquanto e confirme o endereço oficial por outro caminho, como o app ou o número que está no cartão.",
-        baixo: "Não achei nenhum sinal conhecido, mas isso não quer dizer que o link é seguro. O cadeado (https) também não garante nada, golpista também usa. Confira se o endereço é exatamente o do site oficial."
+        baixo: "Não encontramos sinais conhecidos de fraude neste endereço. Isso não garante que o site seja seguro. Confira se o domínio corresponde ao serviço que você pretende acessar."
     };
 
     function vazio(resumo) {
@@ -172,7 +183,6 @@
         };
     }
 
-    // Identifica o domínio registrável e seus subdomínios usando a PSL.
     function obterDadosDominio(host) {
         const dominio = TLDTS.getDomain(host, {
             allowPrivateDomains: true
@@ -194,6 +204,69 @@
     function ehDominioOficial(host, oficiais) {
         return oficiais.some(function (d) {
             return host === d || host.endsWith("." + d);
+        });
+    }
+
+    function obterMarcaOficial(host) {
+        return MARCAS.find(function (marca) {
+            return ehDominioOficial(host, marca.oficiais);
+        }) || null;
+    }
+
+    function obterSugestaoDominio(host) {
+        const hostBase = host.replace(/^www\./, "");
+
+        for (const marca of MARCAS) {
+            for (const oficial of marca.oficiais) {
+                if (!oficial.endsWith(".com.br")) {
+                    continue;
+                }
+
+                const sugestao = oficial.slice(0, -3);
+
+                if (marca.oficiais.includes(sugestao)) {
+                    continue;
+                }
+
+                if (hostBase === sugestao) {
+                    return {
+                        marca: marca.nome,
+                        dominio: oficial
+                    };
+                }
+            }
+        }
+
+        return null;
+    }
+
+    function contemMarcaComoRotulo(host, chaves) {
+        const rotulos = esqueleto(host).split(".").filter(Boolean);
+
+        return chaves.some(function (chave) {
+            const chaveNormalizada = esqueleto(chave).replace(/[^a-z0-9]/g, "");
+
+            return rotulos.some(function (rotulo) {
+                const partes = rotulo.split("-").filter(Boolean);
+
+                for (let inicio = 0; inicio < partes.length; inicio++) {
+                    let combinado = "";
+
+                    for (let fim = inicio; fim < partes.length; fim++) {
+                        combinado += partes[fim];
+
+                        if (combinado === chaveNormalizada) {
+                            return true;
+                        }
+
+                        if (combinado.length >= chaveNormalizada.length) {
+                            break;
+                        }
+                    }
+                }
+
+                return false;
+            });
         });
     }
 
@@ -254,7 +327,6 @@
         return lista;
     }
 
-    // Retorna a menor distância e a variante que produziu essa distância.
     function menorDistancia(parte, chave) {
         let menor = Infinity;
         let melhorVariante = parte;
@@ -274,7 +346,6 @@
         };
     }
 
-    // Marcas curtas têm tolerância menor para reduzir falsos positivos.
     function limiteDistancia(chave) {
         if (chave.length <= 4) return 1;
         return 2;
@@ -287,7 +358,7 @@
         return "baixo";
     }
 
-    function montarResultado(sinais, dominio) {
+    function montarResultado(sinais, dominio, marcaOficial, sugestaoDominio) {
         let pontos = 0;
 
         sinais.forEach(function (s) {
@@ -299,14 +370,45 @@
         });
 
         const nivel = nivelPorPontos(pontos);
+        let resumo = RESUMOS_LINK[nivel];
+
+        if (nivel === "baixo" && marcaOficial) {
+            resumo =
+                "O domínio analisado está associado à marca " +
+                marcaOficial.nome +
+                ", correspondendo a um endereço oficial da marca na nossa base de domínios conhecidos. " +
+                "Durante a análise, não identificamos características suspeitas como imitação de marcas, " +
+                "caracteres disfarçados ou estruturas frequentemente utilizadas em golpes. " +
+                "Isso não garante que todo o conteúdo da página seja seguro: confira se a página e a " +
+                "solicitação que ela apresenta fazem sentido.";
+
+        } else if (nivel === "baixo" && sugestaoDominio) {
+            resumo =
+                "O endereço informado corresponde a uma variação do domínio associado à marca " +
+                sugestaoDominio.marca +
+                " na nossa base. A versão cadastrada como oficial é " +
+                sugestaoDominio.dominio +
+                ". Não identificamos sinais conhecidos de imitação de marcas, caracteres disfarçados " +
+                "ou estruturas frequentemente utilizadas em golpes. " +
+                "A sugestão não confirma que o endereço informado seja oficial. " +
+                "Para acessar o serviço, prefira utilizar o domínio indicado ou o aplicativo oficial.";
+
+        } else if (nivel === "baixo") {
+            resumo =
+                "Não encontramos sinais conhecidos de fraude neste endereço. " +
+                "Entretanto, não identificamos uma marca correspondente na nossa base de domínios oficiais. " +
+                "Isso não confirma a legitimidade do site. Confira se o endereço corresponde ao serviço " +
+                "que você pretende acessar.";
+        }
 
         return {
             nivel: nivel,
             pontos: pontos,
             sinais: sinais,
-            resumo: RESUMOS_LINK[nivel],
+            resumo: resumo,
             vazio: false,
-            dominio: dominio || ""
+            dominio: dominio || "",
+            sugestao: sugestaoDominio || null
         };
     }
 
@@ -367,8 +469,9 @@
             };
 
         const sinais = [];
+        const marcaOficial = obterMarcaOficial(host);
+        const sugestaoDominio = marcaOficial ? null : obterSugestaoDominio(host);
         const parecido = esqueleto(hostBruto);
-
         const alfabetos = analisarAlfabetos(hostBruto);
 
         if (alfabetos.suspeito) {
@@ -429,85 +532,85 @@
         }
 
         if (!ehIpv4 && !ehIpv6) {
-            const semHifen = esqueleto(hostBruto).replace(/-/g, "");
-            const apontadas = [];
+            if (!sugestaoDominio) {
+                const apontadas = [];
 
-            MARCAS.some(function (marca) {
-                const citada = marca.chaves.some(function (c) {
-                    return semHifen.indexOf(c) !== -1;
-                });
+                MARCAS.some(function (marca) {
+                    const citada = contemMarcaComoRotulo(hostBruto, marca.chaves);
 
-                if (citada && !ehDominioOficial(host, marca.oficiais)) {
-                    apontadas.push(marca.nome);
-
-                    sinais.push({
-                        id: "marca_em_dominio_errado",
-                        titulo: "Usa o nome de uma empresa em um site que não é dela",
-                        pontos: 6,
-                        explicacao: "O endereço lembra o " + marca.nome + ", mas o site é " + dadosDominio.principal + ". O endereço oficial termina em " + marca.oficiais[0] + "."
-                    });
-
-                    return true;
-                }
-
-                return false;
-            });
-
-            const partes = esqueleto(hostBruto)
-                .split(/[.-]/)
-                .slice(0, -1)
-                .filter(function (p) {
-                    return p.length >= 2 &&
-                        p !== "www" &&
-                        !/^\d+$/.test(p) &&
-                        PALAVRAS_COMUNS.indexOf(p) === -1;
-                });
-
-            let achouParecido = false;
-
-            MARCAS.forEach(function (marca) {
-                if (
-                    achouParecido ||
-                    apontadas.indexOf(marca.nome) !== -1 ||
-                    ehDominioOficial(host, marca.oficiais)
-                ) {
-                    return;
-                }
-
-                marca.chaves.forEach(function (chave) {
-                    if (achouParecido || chave.length < 2) {
-                        return;
-                    }
-
-                    const limite = limiteDistancia(chave);
-
-                    partes.forEach(function (parte) {
-                        if (achouParecido || parte === chave) {
-                            return;
-                        }
-
-                        // Diferença de comprimento maior que o limite não pode passar.
-                        if (Math.abs(parte.length - chave.length) > 1) {
-                            return;
-                        }
-
-                        const resultado = menorDistancia(parte, chave);
-
-                        if (resultado.distancia > limite) {
-                            return;
-                        }
-
-                        achouParecido = true;
+                    if (citada && !ehDominioOficial(host, marca.oficiais)) {
+                        apontadas.push(marca.nome);
 
                         sinais.push({
-                            id: "nome_parecido_com_marca",
-                            titulo: "Nome quase igual ao de uma empresa",
-                            pontos: 5,
-                            explicacao: "“" + parte + "” é quase igual a “" + chave + "”, o nome do " + marca.nome + ", com " + resultado.distancia + (resultado.distancia === 1 ? " letra" : " letras") + " de diferença. Trocar, tirar ou inverter uma letra é um truque comum pra passar despercebido. O endereço oficial termina em " + marca.oficiais[0] + "."
+                            id: "marca_em_dominio_errado",
+                            titulo: "Usa o nome de uma empresa em um site que não é dela",
+                            pontos: 6,
+                            explicacao: "O endereço lembra o " + marca.nome + ", mas o site é " + dadosDominio.principal + ". O endereço oficial termina em " + marca.oficiais[0] + "."
+                        });
+
+                        return true;
+                    }
+
+                    return false;
+                });
+
+                const partes = esqueleto(hostBruto)
+                    .split(/[.-]/)
+                    .slice(0, -1)
+                    .filter(function (p) {
+                        return p.length >= 2 &&
+                            p !== "www" &&
+                            !/^\d+$/.test(p) &&
+                            PALAVRAS_COMUNS.indexOf(p) === -1;
+                    });
+
+                let achouParecido = false;
+
+                if (!marcaOficial) {
+                    MARCAS.forEach(function (marca) {
+                        if (
+                            achouParecido ||
+                            apontadas.indexOf(marca.nome) !== -1 ||
+                            ehDominioOficial(host, marca.oficiais)
+                        ) {
+                            return;
+                        }
+
+                        marca.chaves.forEach(function (chave) {
+                            if (achouParecido || chave.length < 2) {
+                                return;
+                            }
+
+                            const limite = limiteDistancia(chave);
+
+                            partes.forEach(function (parte) {
+                                if (achouParecido || parte === chave) {
+                                    return;
+                                }
+
+                                if (Math.abs(parte.length - chave.length) > 1) {
+                                    return;
+                                }
+
+                                const resultado = menorDistancia(parte, chave);
+
+                                if (resultado.distancia > limite) {
+                                    return;
+                                }
+
+                                achouParecido = true;
+
+                                sinais.push({
+                                    id: "nome_parecido_com_marca",
+                                    titulo: "Nome quase igual ao de uma empresa",
+                                    pontos: 5,
+                                    explicacao: "“" + parte + "” é quase igual a “" + chave + "”, o nome do " + marca.nome + ", com " + resultado.distancia + (resultado.distancia === 1 ? " letra" : " letras") + " de diferença. Trocar, tirar ou inverter uma letra é um truque comum pra passar despercebido. O endereço oficial termina em " + marca.oficiais[0] + "."
+                                });
+                            });
                         });
                     });
-                });
-            });
+                }
+            }
 
             const rotulos = host.split(".");
 
@@ -580,7 +683,7 @@
             });
         }
 
-        return montarResultado(sinais, host);
+        return montarResultado(sinais, host, marcaOficial, sugestaoDominio);
     }
 
     function safeDecode(texto) {
