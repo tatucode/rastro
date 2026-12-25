@@ -321,3 +321,39 @@ test("CONSISTÊNCIA - pontuação corresponde aos sinais", () => {
 
     assert.equal(resultado.pontos, soma);
 });
+
+
+test("LINKS - classificação verde", () => {
+    const resultado = analisarLink("https://example.com");
+
+    assert.equal(resultado.pontos, 0);
+    assert.equal(resultado.nivel, "baixo");
+});
+
+test("LINKS - classificação amarela", () => {
+    const resultado = analisarLink("https://example.top");
+
+    assert.equal(resultado.pontos, 1);
+    assert.equal(resultado.nivel, "cuidado");
+});
+
+test("LINKS - classificação laranja", () => {
+    const resultado = analisarLink("https://bit.ly/abc123");
+
+    assert.equal(resultado.pontos, 3);
+    assert.equal(resultado.nivel, "suspeito");
+});
+
+test("LINKS - classificação vermelha", () => {
+    const resultado = analisarLink("javascript:alert(1)");
+
+    assert.equal(resultado.pontos, 6);
+    assert.equal(resultado.nivel, "alto");
+});
+
+test("LINKS - classificação laranja no limite superior", () => {
+    const resultado = analisarLink("http://192.0.2.10/login");
+
+    assert.equal(resultado.pontos, 5);
+    assert.equal(resultado.nivel, "suspeito");
+});

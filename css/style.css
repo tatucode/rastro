@@ -8,7 +8,8 @@
     --on-accent: #000000;
     --borda: #1c2a1c;
     --risco-baixo: #3ddc97;
-    --risco-medio: #f5a524;
+    --risco-cuidado: #f5d451;
+    --risco-suspeito: #f5a524;
     --risco-alto: #ff5c5c;
 }
 
@@ -22,7 +23,8 @@
     --on-accent: #ffffff;
     --borda: #d5dccf;
     --risco-baixo: #1b7f4b;
-    --risco-medio: #9a5b00;
+    --risco-cuidado: #967000;
+    --risco-suspeito: #b76500;
     --risco-alto: #c62828;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -341,8 +343,9 @@ button.botao { font-family: inherit; font-size: 1rem; cursor: pointer; }
 }
 
 .risco-baixo { --cor-risco: var(--risco-baixo); }
-.risco-medio { --cor-risco: var(--risco-medio); }
-.risco-alto  { --cor-risco: var(--risco-alto); }
+.risco-cuidado { --cor-risco: var(--risco-cuidado); }
+.risco-suspeito { --cor-risco: var(--risco-suspeito); }
+.risco-alto { --cor-risco: var(--risco-alto); }
 
 .resultado-resumo {
     max-width: 70ch;

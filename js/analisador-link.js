@@ -1,4 +1,3 @@
-
 (function () {
     "use strict";
 
@@ -16,7 +15,8 @@
         );
     }
 
-    const LIMITE_MEDIO_LINK = 3;
+    const LIMITE_CUIDADO_LINK = 1;
+    const LIMITE_SUSPEITO_LINK = 3;
     const LIMITE_ALTO_LINK = 6;
     const TAMANHO_MAXIMO_URL = 2000;
 
@@ -261,8 +261,11 @@
         alto:
             "Esse endereço apresenta sinais fortes de risco. Não abra. Se precisar acessar o serviço, digite o endereço oficial diretamente no navegador ou utilize o aplicativo.",
 
-        medio:
-            "Esse endereço apresenta características que merecem atenção. Não clique por enquanto. Confirme o endereço por outro canal, como o aplicativo ou o número oficial da empresa.",
+        suspeito:
+            "Esse endereço apresenta vários indicadores que merecem atenção. Evite acessá-lo até confirmar sua origem por um canal oficial.",
+
+        cuidado:
+            "Esse endereço apresenta uma característica que merece atenção. Isso não significa necessariamente que seja fraudulento, mas confira sua origem antes de continuar.",
 
         baixo:
             "Não encontramos sinais conhecidos de fraude neste endereço. Isso não garante que o site seja seguro. Confira se o domínio corresponde ao serviço que você pretende acessar."
@@ -338,7 +341,7 @@
     }
 
 
-    function alfabetoDaLetra(c) {
+        function alfabetoDaLetra(c) {
         const n = c.codePointAt(0);
 
         if (
@@ -635,7 +638,7 @@
         };
     }
 
-    function limiteDistancia(chave) {
+        function limiteDistancia(chave) {
         if (chave.length <= 4) return 1;
         return 2;
     }
@@ -704,8 +707,12 @@
             return "alto";
         }
 
-        if (pontos >= LIMITE_MEDIO_LINK) {
-            return "medio";
+        if (pontos >= LIMITE_SUSPEITO_LINK) {
+            return "suspeito";
+        }
+
+        if (pontos >= LIMITE_CUIDADO_LINK) {
+            return "cuidado";
         }
 
         return "baixo";
@@ -818,6 +825,7 @@
         }
 
         const temEsquema = /^[a-z][a-z0-9+.-]*:\/\//i.test(bruto);
+        const protocoloHttpExplicito = /^http:\/\//i.test(bruto);
 
         if (
             temEsquema &&
@@ -949,8 +957,7 @@
             });
         }
 
-
-        if (u.username || u.password) {
+                if (u.username || u.password) {
             adicionarSinal(sinais, {
                 id: "arroba_na_url",
                 titulo: "Utiliza credenciais antes do domínio",
@@ -1168,7 +1175,7 @@
         }
 
 
-        if (u.protocol === "http:") {
+        if (protocoloHttpExplicito) {
             adicionarSinal(sinais, {
                 id: "sem_https",
                 titulo: "Endereço sem conexão HTTPS",

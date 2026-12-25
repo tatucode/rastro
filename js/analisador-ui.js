@@ -10,9 +10,10 @@
     };
 
     var ROTULOS_RISCO = {
-        baixo: "Nada grave encontrado",
-        medio: "Tem coisa estranha",
-        alto: "Muito suspeito"
+        baixo: "Baixo risco",
+        cuidado: "Atenção",
+        suspeito: "Suspeito",
+        alto: "Alto risco"
     };
 
     function criar(tag, classe, texto) {
