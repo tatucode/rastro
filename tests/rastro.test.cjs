@@ -91,12 +91,13 @@ test("LINKS - uso de arroba", () => {
     deveConterSinal(resultado, "arroba_na_url");
 });
 
-test("LINKS - domínio com marca em endereço incorreto", () => {
+test("LINKS - domínio sem detecção baseada em lista de marcas", () => {
     const resultado = analisarLink(
         "https://nubank-seguranca.example"
     );
 
-    deveConterSinal(resultado, "marca_em_dominio_errado");
+    naoDeveConterSinal(resultado, "marca_em_dominio_errado");
+    deveConterSinal(resultado, "palavras_de_golpe");
 });
 
 test("LINKS - palavras suspeitas no endereço", () => {
